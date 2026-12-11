@@ -50,7 +50,7 @@ const communityItems = [
 const moreCommunityItems = [
   {
     name: "LAKE OSWEGO PLANNING COMMISSION",
-    description: "Alternate, 2026–27. Reviewing land use and development for the City of Lake Oswego.",
+    description: "Commissioner, 2026–29. Reviewing land use and development for the City of Lake Oswego, and serving on the Commission for Citizen Involvement.",
     color: "#5B84C4", // steel blue
   },
   {
