@@ -13,7 +13,7 @@ const experience = [
     bullets: [
       "Built a modern parent directory replacing the incumbent (DirectorySpot), solo: the Postgres data model and row-level security, the Next.js web app, and native iOS and Android apps.",
       "Shipped it with AI coding agents, MCP tooling, and CLIs, with no CS background, while working full time at Nike.",
-      "7 paying schools in Lake Oswego, K-12, plus the district education foundation. About 2,800 families on web and mobile.",
+      "7 paying schools in Lake Oswego, K-12, plus the district education foundation. About 2,400 families on web and mobile.",
     ],
   },
   {
@@ -35,7 +35,7 @@ const experience = [
     dates: "2022–2025",
     bullets: [
       "Built two PM teams from scratch simultaneously; grew the Interoperability team from 3 to 9 PMs across the US, Canada, and Ireland.",
-      "Defined the vision and roadmap for the platform as Workday's ecosystem connective tissue: 90+ payroll partner API integrations, a universal header for acquisitions, and a mobile web view platform.",
+      "Defined the vision and roadmap for Workday's platform layer: payroll partner API integrations, a universal header for acquisitions, and a mobile web view platform.",
       "Ran Delivery as a force multiplier for UI Platform: GitHub Actions CI consolidation, observability frameworks, and quality guardrails, with a north star of saving developer time.",
       "Hired and developed a distributed team and launched the org's first GenAI chatbot strategy.",
     ],
@@ -134,7 +134,7 @@ const products = [
   {
     name: "Roost",
     detail:
-      "Parent directory at roost.directory. 7 paying schools in Lake Oswego, K-12, plus the district education foundation. About 2,800 families, on iOS and Android.",
+      "Parent directory at roost.directory. 7 paying schools in Lake Oswego, K-12, plus the district education foundation. About 2,400 families, on iOS and Android.",
   },
   {
     name: "bethere.community",
@@ -242,8 +242,7 @@ export default function ResumePage() {
             ))}
           </div>
           <p className="mt-3 text-xs text-muted-foreground">
-            Staff PM and Director of Product are where I do my best work. Remote-friendly.
-            Based in Lake Oswego, Oregon (Portland metro).
+            Remote-friendly. Based in Lake Oswego, Oregon (Portland metro).
           </p>
         </header>
 

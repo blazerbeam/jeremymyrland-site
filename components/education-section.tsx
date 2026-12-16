@@ -1,59 +1,26 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
-
 export function EducationSection() {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section id="education" ref={sectionRef} className="py-24 px-6 bg-secondary/30">
-      <div className="mx-auto max-w-4xl">
-        <div className="mb-12">
-          <span className="text-xs font-semibold tracking-[0.2em] uppercase text-primary">
+    <section id="education" className="px-6 pb-16">
+      <div className="mx-auto max-w-6xl rounded-xl border border-border bg-card p-6 sm:p-10">
+        <div className="grid lg:grid-cols-5 gap-6 lg:gap-12">
+          <h2 className="lg:col-span-2 font-serif text-3xl font-semibold text-foreground">
             Education
-          </span>
-        </div>
-
-        <div
-          className={cn(
-            "bg-card border border-border rounded-lg p-6 transition-all duration-700 ease-out",
-            isVisible
-              ? "opacity-100 translate-y-0"
-              : "opacity-0 translate-y-4"
-          )}
-          style={{
-            borderLeftWidth: "3px",
-            borderLeftColor: "#DC4405", // Oregon State orange
-          }}
-        >
-          <h3 className="font-serif text-lg font-semibold text-foreground">
-            Oregon State University
-          </h3>
-          <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-            B.S. Business Administration (Accounting), Minor in Speech Communications
-          </p>
-          <p className="mt-4 text-sm text-primary/80 leading-relaxed">
-            <span className="font-medium">Ford Family Scholar</span> — full-ride scholarship awarded by the Ford Family Foundation to Oregon students who demonstrate resilience, hard work, and potential. One of up to 120 awarded statewide each year.
-          </p>
+          </h2>
+          <div className="lg:col-span-3 max-w-xl">
+            <p className="font-serif text-xl text-foreground">
+              Oregon State University
+            </p>
+            <p className="mt-1 text-muted-foreground">
+              B.S. Business Administration (Accounting), Minor in Speech
+              Communications
+            </p>
+            <p className="mt-6 pt-6 border-t border-border text-muted-foreground leading-relaxed">
+              <span className="text-foreground">Ford Family Scholar.</span> A
+              full-ride scholarship from the Ford Family Foundation for Oregon
+              students who show resilience, hard work, and potential. Up to 120
+              are awarded statewide each year.
+            </p>
+          </div>
         </div>
       </div>
     </section>

@@ -23,25 +23,23 @@ and workflows function together. Currently Principal PM, HR Global Technology at
 
 ### Home page sections (in order)
 
-1. Hero (stats bar)
-2. The Journey (role timeline)
-3. The Work (case study cards)
-4. What I'm Building (Roost, bethere, inkind, fhpto, pairwise)
-5. Writing (the 3 newest posts from `lib/posts.ts`)
-6. Community (3 primary roles, the rest under "More community work", plus photos)
-7. Testimonials (quotes)
-8. Education (Oregon State + Ford Family Scholar)
-9. Contact (resume downloads + links)
-10. Footer ("Go Blazers. Go Beavs.")
+1. Hero: wide photo, name, one-paragraph intro, Career and Résumé links
+2. Career card: two-line highlight, company list, one recommendation (links to `/work`)
+3. Building: Roost (large), campaign site + Lake Oswego Review story, fhpto.org + pairwise,
+   then Writing (the 3 newest posts from `lib/posts.ts`)
+4. Community (list of roles plus the OMSI gala photo)
+5. Contact (email address, résumé, LinkedIn, GitHub)
+6. Footer ("Go Blazers. Go Beavs.")
 
-Separate pages: `/writing`, `/writing/[slug]`, `/resume`.
+Separate pages: `/work` (career, recommendations, education), `/writing`,
+`/writing/[slug]`, `/resume`.
 
 pairwise's hosted app is paused on purpose (its database is paused to stay on the free
 plan). The card links to the GitHub repo and says so. Don't link to pairwise.one as live.
 
 ### Design system
 
-- Background `#0F1117`, cards `#1A1D27`, text `#F0EDE6`, accent green `#5C9E6E`
+- Background `#15171D`, cards `#1F222B`, text `#F0EDE6`, accent green `#5C9E6E` (see `app/globals.css`)
 - Serif display headings, sans-serif body, editorial feel
 - Post pages: max-width 2xl, 17px body, 1.75 line-height
 
@@ -80,11 +78,11 @@ words, mix lengths deliberately, real artifact images over stock.
 - **Viewpoint** — International PM (Apr 2010 to Oct 2012). Australia + Canada. Case study:
   "Rebuilding Trust in the Field."
 
-## Side projects ("What I'm Building")
+## Side projects (home page "Building" section)
 
-- **bethere.community** — volunteer matching for school PTOs. First thing Jeremy shipped.
-- **inkind.one** — nonprofit gala auction procurement app. Also uses Supabase.
-- **fhpto.org** — Forest Hills Elementary PTO site. Beta, in active use. Built in ~8 hours
+- **bethere.community**: volunteer matching for school PTOs. First thing Jeremy shipped.
+- **inkind.one**: nonprofit gala auction procurement app. Also uses Supabase.
+- **fhpto.org**: Forest Hills Elementary PTO site. Beta, in active use. Built in ~8 hours
   as PTO President. Mobile-first, organized around what a busy parent needs in 30
   seconds.
 
