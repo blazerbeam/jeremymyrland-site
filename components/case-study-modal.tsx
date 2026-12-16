@@ -240,9 +240,11 @@ export function NikeOnboardingCaseStudy() {
               moved onboarding into a single Workday flow instead of patching each system.
             </>,
             <>
-              <strong className="font-semibold">Leadership picked a pace, not a date.</strong>{" "}I
-              wrote an options memo with three paces, from aggressive to baseline, each with its
-              cost and risk, so the decision was about tradeoffs.
+              <strong className="font-semibold">Leadership picked a pace, not a date.</strong>{" "}
+              Working with my global process owner partner and our engineering partners, I wrote
+              an options memo with three
+              paces, from aggressive to baseline, each with its cost and risk, so the decision was
+              about tradeoffs.
             </>,
             <>
               <strong className="font-semibold">Countries go in waves.</strong>{" "}Waves are grouped
