@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: BASE_URL },
+    { url: `${BASE_URL}/work` },
     { url: `${BASE_URL}/resume` },
     { url: `${BASE_URL}/writing`, ...(latestPost ? { lastModified: latestPost } : {}) },
     ...postEntries,
