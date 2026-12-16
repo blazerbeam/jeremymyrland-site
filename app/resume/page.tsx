@@ -242,8 +242,7 @@ export default function ResumePage() {
             ))}
           </div>
           <p className="mt-3 text-xs text-muted-foreground">
-            Staff PM and Director of Product are where I do my best work. Remote-friendly.
-            Based in Lake Oswego, Oregon (Portland metro).
+            Remote-friendly. Based in Lake Oswego, Oregon (Portland metro).
           </p>
         </header>
 

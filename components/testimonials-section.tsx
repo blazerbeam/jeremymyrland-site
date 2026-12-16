@@ -1,9 +1,4 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
-
-const testimonials = [
+export const testimonials = [
   {
     quote:
       "Jeremy led the organization's largest investment in upgrading our global search platform. This upgrade generated over $100M in incremental revenue.",
@@ -26,104 +21,40 @@ const testimonials = [
 ];
 
 export function TestimonialsSection() {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section
-      ref={sectionRef}
-      className="py-20 sm:py-28 px-6 sm:px-8"
-    >
-      <div className="max-w-5xl mx-auto">
-        {/* Section header */}
-        <div
-          className={cn(
-            "mb-12 transition-all duration-700",
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          )}
-        >
-          <span className="text-[11px] font-semibold tracking-[0.2em] text-primary uppercase">
-            What Others Say
-          </span>
-          <h2 className="mt-3 font-serif text-2xl sm:text-3xl font-semibold text-foreground">
-            Recommendations
-          </h2>
-        </div>
-
-        {/* Testimonials grid */}
-        <div className="grid gap-6 md:grid-cols-3">
-          {testimonials.map((testimonial, index) => (
-            <div
-              key={index}
-              className={cn(
-                "bg-card border border-border rounded-lg p-6 transition-all duration-700",
-                isVisible
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-4"
-              )}
-              style={{
-                transitionDelay: isVisible ? `${150 + index * 100}ms` : "0ms",
-              }}
+    <section className="px-6 py-16">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-serif text-3xl font-semibold text-foreground">
+          Recommendations
+        </h2>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {testimonials.map((t) => (
+            <figure
+              key={t.name}
+              className="flex flex-col rounded-xl border border-border bg-card p-6"
             >
-              {/* Quote */}
-              <blockquote className="text-sm sm:text-base text-foreground leading-relaxed mb-5">
-                &ldquo;{testimonial.quote}&rdquo;
+              <blockquote className="flex-1 text-foreground leading-relaxed">
+                &ldquo;{t.quote}&rdquo;
               </blockquote>
-
-              {/* Attribution */}
-              <footer className="pt-4 border-t border-border/50">
-                <p className="text-sm font-medium text-foreground">
-                  {testimonial.name}
+              <figcaption className="mt-5 pt-4 border-t border-border">
+                <p className="text-sm font-medium text-foreground">{t.name}</p>
+                <p className="mt-0.5 text-sm text-muted-foreground">
+                  {t.title}
+                  {t.context && <> ({t.context})</>}
                 </p>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  {testimonial.title}
-                  {testimonial.context && (
-                    <span className="text-muted-foreground/70">
-                      {" "}
-                      ({testimonial.context})
-                    </span>
-                  )}
-                </p>
-              </footer>
-            </div>
+              </figcaption>
+            </figure>
           ))}
         </div>
-
-        {/* LinkedIn link */}
-        <div
-          className={cn(
-            "mt-8 text-center transition-all duration-700 delay-500",
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          )}
+        <a
+          href="https://www.linkedin.com/in/jpmyrland/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
-          <a
-            href="https://linkedin.com/in/jpmyrland"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            See all recommendations on LinkedIn
-            <span className="text-primary">→</span>
-          </a>
-        </div>
+          More recommendations on LinkedIn
+          <span aria-hidden="true" className="text-primary">→</span>
+        </a>
       </div>
     </section>
   );

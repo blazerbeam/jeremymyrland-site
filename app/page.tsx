@@ -2,57 +2,59 @@ import Link from "next/link";
 import { ProjectCard, type Project } from "@/components/project-card";
 import { CommunitySection } from "@/components/community-section";
 import { ContactSection } from "@/components/contact-section";
+import { testimonials } from "@/components/testimonials-section";
 import { getAllPosts } from "@/lib/posts";
 
 const roost: Project = {
   name: "Roost",
-  role: "Founder, 2026",
+  role: "A parent directory for K-12 schools. I founded it in 2026.",
   href: "https://roost.directory/",
   domain: "roost.directory",
   image: "/images/home/roost.jpg",
   alt: "The Roost home page, with a phone showing the Trusted Help directory",
-  stack: ["Live at 7 Lake Oswego schools", "iOS · Android · Web"],
+  stack: ["7 schools", "about 2,800 families"],
 };
 
 const campaign: Project[] = [
   {
     name: "Jeremy for LO School Board",
-    role: "Candidate, Position 1, 2027",
+    role: "My campaign site",
     href: "https://jeremyforloschools.com/",
     domain: "jeremyforloschools.com",
     image: "/images/home/campaign.jpg",
     alt: "The campaign site home page",
-    stack: ["Static HTML · Vercel"],
+    stack: ["Position 1, election May 2027"],
   },
   {
     name: "Lake Oswego Review",
-    role: "December 2026",
+    role: "Covering my candidacy, December 2026",
     href: "https://lakeoswegoreview.com/2026/12/09/foundation-vice-president-announces-lake-oswego-school-board-candidacy/",
     domain: "lakeoswegoreview.com",
     image: "/images/home/lake-oswego-review.jpg",
     alt: "Lake Oswego Review headline: Foundation vice president announces Lake Oswego School Board candidacy",
-    stack: ["Press"],
+    stack: [],
   },
 ];
 
 const sideProjects: Project[] = [
   {
     name: "Forest Hills PTO",
-    role: "President, 2026–27",
+    role: "Our school's PTO site",
     href: "https://fhpto.org/",
     domain: "fhpto.org",
     image: "/images/home/fhpto.jpg",
     alt: "The Forest Hills PTO home page",
-    stack: ["v0 · Claude Code · Vercel"],
+    stack: ["I'm president, 2026–27"],
   },
   {
     name: "Pairwise",
-    role: "Experiment, paused",
-    href: "https://pairwise.one/",
+    role: "Group prioritization, two options at a time",
+    // The hosted app is paused on purpose, so the card links to the code.
+    href: "https://github.com/blazerbeam/pairwise",
     domain: "pairwise.one",
     image: "/images/home/pairwise.jpg",
-    alt: "The Pairwise home page",
-    stack: ["Code on GitHub"],
+    alt: "The Pairwise landing page",
+    stack: ["Paused", "code on GitHub"],
   },
 ];
 
@@ -84,7 +86,7 @@ export default function Home() {
           />
           <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-background via-background/40 to-transparent md:from-15% md:via-40% md:to-60%" />
           {/* Keeps the transparent nav legible over the bright leaves. */}
-          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-background/80 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background/95 via-background/60 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background to-transparent" />
         </div>
         <div className="relative px-6 pb-12 md:pb-16 -mt-24 md:mt-0">
@@ -92,11 +94,19 @@ export default function Home() {
             <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-foreground">
               Jeremy Myrland
             </h1>
-            <p className="mt-6 text-lg text-foreground/80 leading-relaxed max-w-lg">
-              Staff PM and Director of Product. 15 years in product: HR
-              technology at Nike, platform at Workday, search at Apple, Wayfair,
-              and Nike. On nights and weekends I build things for my community
-              in Lake Oswego. Here is what&apos;s live.
+            <p className="mt-6 text-lg text-foreground/80 leading-relaxed max-w-md">
+              Product leader. 15 years in product: HR technology at Nike,
+              platform at Workday, search at Apple, Wayfair, and Nike. On nights
+              and weekends I build things for my community in Lake Oswego. Here
+              is what&apos;s live.
+            </p>
+            <p className="mt-6 flex gap-6 text-sm font-medium">
+              <Link href="/work" className="text-primary hover:text-primary/80 transition-colors">
+                Career
+              </Link>
+              <a href="/resume" className="text-primary hover:text-primary/80 transition-colors">
+                Résumé
+              </a>
             </p>
           </div>
         </div>
@@ -105,10 +115,7 @@ export default function Home() {
       {/* Career */}
       <section id="career" className="px-6 pb-8">
         <div className="mx-auto max-w-6xl">
-          <Link
-            href="/work"
-            className="group block rounded-xl border border-border bg-card p-6 sm:p-10 transition-colors hover:border-foreground/30"
-          >
+          <div className="rounded-xl border border-border bg-card p-6 sm:p-10">
             <div className="grid lg:grid-cols-5 gap-8 lg:gap-12">
               <div className="lg:col-span-2">
                 <h2 className="font-serif text-3xl font-semibold text-foreground">
@@ -119,12 +126,23 @@ export default function Home() {
                   time to start from 15 days to 3. Before that, ML search that
                   drove $50M+ at Nike and $100M+ at Wayfair.
                 </p>
-                <p className="mt-6 text-sm font-medium text-primary">
-                  Full career story and case studies{" "}
-                  <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">
+                <Link
+                  href="/work"
+                  className="group mt-6 inline-flex items-baseline gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
+                >
+                  Full career story and case studies
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none">
                     →
                   </span>
-                </p>
+                </Link>
+                <figure className="mt-10 pt-6 border-t border-border">
+                  <blockquote className="font-serif text-lg text-foreground leading-snug">
+                    &ldquo;{testimonials[0].quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-3 text-sm text-muted-foreground">
+                    {testimonials[0].name}, {testimonials[0].title}
+                  </figcaption>
+                </figure>
               </div>
               <ul className="lg:col-span-3 divide-y divide-border">
                 {companies.map((c) => (
@@ -147,13 +165,21 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-          </Link>
+          </div>
         </div>
       </section>
 
       {/* What I build */}
       <section id="building" className="px-6 py-8">
         <div className="mx-auto max-w-6xl space-y-8">
+          <div className="pt-8">
+            <h2 className="font-serif text-3xl font-semibold text-foreground">
+              Building
+            </h2>
+            <p className="mt-3 max-w-2xl text-muted-foreground leading-relaxed">
+              What I've built outside my day job, plus my school board campaign.
+            </p>
+          </div>
           <ProjectCard project={roost} large />
           <div className="grid md:grid-cols-2 gap-8">
             {campaign.map((p) => (
@@ -167,27 +193,30 @@ export default function Home() {
           </div>
 
           {/* Writing */}
-          <Link
-            href="/writing"
-            className="group block rounded-xl border border-border bg-card p-6 sm:p-10 transition-colors hover:border-foreground/30"
-          >
+          <div className="rounded-xl border border-border bg-card p-6 sm:p-10">
             <div className="flex items-baseline justify-between gap-4">
               <h2 className="font-serif text-3xl font-semibold text-foreground">
                 Writing
               </h2>
-              <p className="text-sm font-medium text-primary">
-                All posts{" "}
-                <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">
+              <Link
+                href="/writing"
+                className="group inline-flex items-baseline gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
+              >
+                All posts
+                <span aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none">
                   →
                 </span>
-              </p>
+              </Link>
             </div>
             <ul className="mt-6 grid md:grid-cols-3 gap-6 md:gap-10">
               {latestPosts.map((post) => (
                 <li key={post.slug} className="border-t border-border pt-4">
-                  <p className="font-serif text-lg text-foreground leading-snug">
+                  <Link
+                    href={`/writing/${post.slug}`}
+                    className="font-serif text-lg text-foreground leading-snug hover:text-primary transition-colors"
+                  >
                     {post.title}
-                  </p>
+                  </Link>
                   <p className="mt-2 text-sm text-muted-foreground">
                     {new Date(post.date).toLocaleDateString("en-US", {
                       month: "long",
@@ -198,7 +227,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-          </Link>
+          </div>
         </div>
       </section>
 

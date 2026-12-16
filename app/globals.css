@@ -85,7 +85,7 @@
 }
 
 @theme inline {
-  --font-sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  --font-sans: 'Source Sans 3', 'Source Sans 3 Fallback', system-ui, sans-serif;
   --font-serif: 'Source Serif 4', 'Source Serif 4 Fallback', Georgia, serif;
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
   --color-background: var(--background);
@@ -135,30 +135,17 @@
   }
   body {
     @apply bg-background text-foreground;
-    /* Subtle paper texture effect - reduced opacity for dark theme */
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
-    background-blend-mode: soft-light;
-    background-size: 150px;
   }
-}
-
-/* Gentle scroll hint - smooth sinusoidal float, no bounce easing */
-@keyframes float-hint {
-  0%,
-  100% {
-    transform: translateY(0);
+  p,
+  li,
+  blockquote,
+  figcaption {
+    text-wrap: pretty;
   }
-  50% {
-    transform: translateY(6px);
-  }
-}
-
-.animate-float-hint {
-  animation: float-hint 2.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-float-hint {
-    animation: none;
+  html {
+    scroll-behavior: auto;
   }
 }

@@ -1,231 +1,186 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
 import { useOpenCaseStudy } from "./case-study-modal";
 
-const workHistory = [
-  {
-    company: "Roost",
-    title: "Founder",
-    dates: "2026–Present",
-    summary:
-      "Founder of Roost, a modern parent directory that replaces DirectorySpot. Built solo, from the data model to the iOS and Android apps, while working full-time at Nike.",
-    outcomes: [
-      "Shipped a person-centric directory with magic-link sign-in and privacy each family controls, enforced at the database layer",
-      "Launched on iOS and Android in 2026. Now live at 7 Lake Oswego schools, K-12 (Forest Hills, Hallinan, Oak Creek, and Lake Grove Elementary, Palisades World Language School, Lake Oswego Middle School, and Lake Oswego High School), reaching about 2,800 families, along with the district education foundation",
-      "The culmination of bethere.community and years of fighting our own school's directory",
-    ],
-  },
+type Role = {
+  company: string;
+  title: string;
+  dates: string;
+  summary: string;
+  outcomes?: string[];
+  caseStudy?: { id: string; label: string };
+};
+
+const roles: Role[] = [
   {
     company: "Nike",
     title: "Principal PM, HR Global Technology",
-    dates: "2025–Present",
+    dates: "2025–now",
     summary:
-      "Global onboarding rebuild, HR automation, and workforce planning for 75K+ employees.",
+      "Product strategy for the HR platform behind 75,000+ employees across retail, corporate, distribution and manufacturing, with Workday as the system of record.",
     outcomes: [
-      "Own product strategy for the HR platform serving 75,000+ employees across retail, corporate, distribution and manufacturing, with Workday as the system of record.",
-      "Leading a multi-year global onboarding rebuild that replaces ServiceNow, Workday and manual steps with one Workday experience from offer through first pay. Cut time to start from a 15-day minimum to 3 days in most cases. Live in the US, Canada and Mexico; China and India rolling out through March 2027.",
-      "Consolidated employee document management from ServiceNow into Workday: $750K saved plus $200K a year ongoing. Employees self-serve most employment documents instead of filing tickets.",
-      "Automated California meal waiver compliance, replacing quarterly store-manager spreadsheets with a systematic Workday process. Cut fines from ~$25K a quarter to near zero.",
-      "Partner with global process owners and Talent Acquisition to turn country-specific hiring rules, works council requirements and self-identification into Workday solutions, including pre-hire collection of legal and demographic documents.",
-      "Built a personal AI chief-of-staff agent that keeps PRDs current, handles all my Jira authoring, maps cross-team dependencies, and drafts monthly and quarterly updates. Saves 5+ hours a week.",
+      "Leading a global onboarding rebuild that replaces ServiceNow, Workday and manual steps with one Workday experience from offer to first pay. Time to start went from a 15-day minimum to 3 days in most cases. Live in the US, Canada and Mexico; China and India roll out through March 2027.",
+      "Moved employee document management from ServiceNow into Workday: $750K saved plus $200K a year. Employees self-serve most documents instead of filing tickets.",
+      "Built a personal AI chief-of-staff agent that keeps PRDs current, writes my Jira tickets, maps cross-team dependencies, and drafts monthly and quarterly updates. Saves 5+ hours a week.",
     ],
-    caseStudyId: "nike-onboarding",
+    caseStudy: { id: "nike-onboarding", label: "How we cut time to start from 15 days to 3" },
+  },
+  {
+    company: "Roost",
+    title: "Founder, nights and weekends",
+    dates: "2026–now",
+    summary:
+      "A parent directory that replaces DirectorySpot. Built solo, from the data model to the iOS and Android apps.",
+    outcomes: [
+      "Live at 7 Lake Oswego schools, K-12, and the district education foundation. About 2,800 families.",
+      "Magic-link sign-in, and privacy each family controls, enforced in the database.",
+    ],
   },
   {
     company: "Workday",
     title: "Manager, Platform Product Management",
     dates: "2022–2025",
     summary:
-      "Led global team of 9 PMs across US, Canada, Ireland building the connective tissue for Workday's platform ecosystem.",
+      "Led 9 PMs across the US, Canada and Ireland on the platform layer that connects Workday's products and partners.",
     outcomes: [
-      "Defined interoperability vision powering hundreds of platform integrations: payroll, Adaptive Planning, Excel export, and the ecosystem of partner and internal connections across Workday",
-      "Delivered mobile and desktop client parity across the platform, removing a long-standing gap between how customers experienced Workday on different surfaces",
-      "Made 6 hires, promoted 2, managed a team across 3 countries",
+      "Set the interoperability vision behind hundreds of integrations: payroll, Adaptive Planning, Excel export, and partner and internal connections.",
+      "Closed the gap between Workday's mobile and desktop clients across the platform.",
     ],
-    caseStudyId: "workday",
+    caseStudy: { id: "workday", label: "Building the team before building the product" },
   },
   {
     company: "Wayfair",
     title: "Associate Director, Search Platform",
     dates: "2021–2022",
-    summary:
-      "Launched neural network-powered search replacing a legacy system.",
-    outcomes: [
-      "$100M+ in incremental global revenue",
-      "$65M+ in the US alone",
-      "Rolled out across 5 international markets",
-    ],
-    caseStudyId: "wayfair",
-  },
-  {
-    company: "Constructor",
-    title: "Group Product Manager",
-    dates: "2020",
-    summary:
-      "Early employee at a search startup. Focused on growth and getting customers live fast.",
-    outcomes: [
-      "Built pre-sales \"try it out\" tool that doubled trial engagement by letting prospects compare their legacy search directly against Constructor",
-      "Cut customer onboarding from months to days by standardizing implementation workflows",
-      "Helped land early customers including Sephora and Target Australia",
-    ],
+    summary: "Replaced a legacy search engine with neural search across 5 international markets.",
+    outcomes: ["$100M+ in incremental global revenue, $65M+ of it in the US."],
+    caseStudy: { id: "wayfair", label: "Neural search across 5 markets without breaking anything" },
   },
   {
     company: "Apple",
     title: "Senior PM, Search Experience",
     dates: "2020–2021",
     summary:
-      "Defined Apple's unified search strategy across retail, support, apps, and Siri.",
+      "Set one search strategy across Apple.com, the Apple Store app, Help and Siri for the first time.",
     outcomes: [
-      "Established 3-year federated search roadmap, with buy-in across product, ML, and marketing in a highly top-down environment",
-      "Connected search experiences across Apple.com, Apple Store app, Help, and Siri into a unified strategy for the first time",
-      "Partnered with ML team to deploy predictive, context-aware results using collaborative filtering and relevance models",
+      "A 3-year federated search roadmap with buy-in across product, ML and marketing.",
+      "Predictive, context-aware results with the ML team, using collaborative filtering and relevance models.",
+    ],
+  },
+  {
+    company: "Constructor",
+    title: "Group Product Manager",
+    dates: "2020",
+    summary: "Early employee at a search startup, focused on growth and getting customers live fast.",
+    outcomes: [
+      "Built a pre-sales tool that let prospects compare their own search against Constructor's. Trial engagement doubled.",
+      "Customer onboarding went from months to days. Helped land Sephora and Target Australia.",
     ],
   },
   {
     company: "Nike",
     title: "Senior PM, Search",
     dates: "2016–2020",
-    summary:
-      "Led migration from legacy Endeca to ML-driven search platform.",
+    summary: "Moved Nike.com search from legacy Endeca to an ML-driven platform.",
     outcomes: [
-      "Search Preview drove $50M+ incremental revenue in first few months",
-      "6%+ conversion vs 3% baseline",
-      "Reduced manual merchandising from ~85% to ~5% of top queries",
+      "Search Preview drove $50M+ in incremental revenue in its first few months, at 6%+ conversion against a 3% baseline.",
+      "Manual merchandising fell from about 85% of top queries to about 5%.",
     ],
-    caseStudyId: "nike-search",
+    caseStudy: { id: "nike-search", label: "How a platform team shipped a $50M feature it didn't own" },
   },
+];
+
+// Earlier roles stay to one line each.
+const earlyRoles: Role[] = [
   {
     company: "Jama Software",
     title: "Product Manager",
     dates: "2012–2016",
-    summary: "First PM at Jama. 10,000 decisions logged in month one.",
-    outcomes: [
-      "First agile company ISO 26262 certified for automotive",
-      "5x pipeline growth in one quarter",
-    ],
-    caseStudyId: "jama",
+    summary: "First PM. First agile company certified to ISO 26262 for automotive.",
+    caseStudy: { id: "jama", label: "Finding the right customer" },
   },
   {
     company: "Viewpoint",
     title: "International Product Manager",
     dates: "2010–2012",
-    summary: "Launched a 20-year-old US ERP product in Australia and Canada.",
-    outcomes: [
-      "First customer went live and became strongest advocate",
-      "Largest selling quarter in company history",
-    ],
-    caseStudyId: "viewpoint",
+    summary: "Launched a US construction ERP in Australia and Canada.",
+    caseStudy: { id: "viewpoint", label: "Rebuilding trust in the field" },
   },
 ];
 
-export function WorkSection() {
-  const [visibleItems, setVisibleItems] = useState<number[]>([]);
-  const setCaseStudyOpen = useOpenCaseStudy();
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = Number(entry.target.getAttribute("data-index"));
-            setVisibleItems((prev) =>
-              prev.includes(index) ? prev : [...prev, index]
-            );
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
-    );
-
-    const items = sectionRef.current?.querySelectorAll("[data-index]");
-    items?.forEach((item) => observer.observe(item));
-
-    return () => observer.disconnect();
-  }, []);
-
+function CaseStudyLink({ caseStudy }: { caseStudy: NonNullable<Role["caseStudy"]> }) {
+  const open = useOpenCaseStudy();
   return (
-    <section id="work" ref={sectionRef} className="pt-16 pb-24 px-6">
+    <button
+      type="button"
+      onClick={() => open(caseStudy.id)}
+      className="group mt-4 block text-left text-sm font-medium text-primary hover:text-primary/80 transition-colors"
+    >
+      {caseStudy.label}
+      <span aria-hidden="true" className="ml-2 inline-block transition-transform group-hover:translate-x-1 motion-reduce:transition-none">
+        →
+      </span>
+    </button>
+  );
+}
+
+export function WorkSection() {
+  return (
+    <section id="work" className="px-6 pt-12 pb-16">
       <div className="mx-auto max-w-6xl">
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-border hidden md:block" />
-
-          <div className="space-y-8">
-            {workHistory.map((role, index) => (
-              <div
-                key={index}
-                data-index={index}
-                className={cn(
-                  "relative md:pl-20 transition-all duration-700 ease-out",
-                  visibleItems.includes(index)
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-8"
-                )}
-              >
-                {/* Timeline dot */}
-                <div className="absolute left-0 md:left-6 top-2 w-4 h-4 rounded-full bg-primary/20 border-2 border-primary hidden md:block" />
-
-                <div className="bg-card border border-border rounded-xl p-6 sm:p-8 hover:shadow-lg transition-shadow">
-                  <div className="flex flex-wrap items-start justify-between gap-2 mb-4">
-                    <div>
-                      <h3 className="font-serif text-xl font-semibold text-foreground">
-                        {role.company}
-                      </h3>
-                      <p className="text-base text-muted-foreground">
-                        {role.title}
-                      </p>
-                    </div>
-                    <span className="text-sm text-muted-foreground bg-secondary px-3 py-1 rounded-full">
-                      {role.dates}
-                    </span>
-                  </div>
-
-                  <p className="text-muted-foreground mb-4">{role.summary}</p>
-
-                  <ul className="space-y-2">
-                    {role.outcomes.map((outcome, outcomeIndex) => (
-                      <li
-                        key={outcomeIndex}
-                        className="flex items-start gap-3 text-sm text-foreground"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
-                        {outcome}
-                      </li>
+        <ol className="border-t border-border">
+          {roles.map((role) => (
+            <li
+              key={`${role.company}-${role.dates}`}
+              className="grid lg:grid-cols-5 gap-3 lg:gap-12 py-10 border-b border-border"
+            >
+              <div className="lg:col-span-2">
+                <h2 className="font-serif text-2xl font-semibold text-foreground">
+                  {role.company}
+                </h2>
+                <p className="mt-1 text-muted-foreground">{role.title}</p>
+                <p className="mt-1 text-sm text-muted-foreground tabular-nums">
+                  {role.dates}
+                </p>
+              </div>
+              <div className="lg:col-span-3 max-w-xl">
+                <p className="text-foreground leading-relaxed">{role.summary}</p>
+                {role.outcomes && (
+                  <ul className="mt-4 space-y-3 text-muted-foreground leading-relaxed">
+                    {role.outcomes.map((o) => (
+                      <li key={o}>{o}</li>
                     ))}
                   </ul>
-
-                  {/* Case Study Link */}
-                  {role.caseStudyId && (
-                    <button
-                      onClick={() => setCaseStudyOpen(role.caseStudyId)}
-                      className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
-                    >
-                      Read case study
-                      <svg
-                        className="w-4 h-4"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M17 8l4 4m0 0l-4 4m4-4H3"
-                        />
-                      </svg>
-                    </button>
-                  )}
-                </div>
+                )}
+                {role.caseStudy && <CaseStudyLink caseStudy={role.caseStudy} />}
               </div>
-            ))}
-          </div>
-        </div>
-      </div>
+            </li>
+          ))}
+        </ol>
 
+        <h2 className="mt-14 font-serif text-2xl font-semibold text-foreground">
+          Earlier
+        </h2>
+        <ul className="mt-4 border-t border-border">
+          {earlyRoles.map((role) => (
+            <li
+              key={role.company}
+              className="grid lg:grid-cols-5 gap-2 lg:gap-12 py-6 border-b border-border"
+            >
+              <p className="lg:col-span-2">
+                <span className="font-serif text-lg text-foreground">{role.company}</span>
+                <span className="block text-sm text-muted-foreground">
+                  {role.title}, {role.dates}
+                </span>
+              </p>
+              <div className="lg:col-span-3 max-w-xl">
+                <p className="text-muted-foreground leading-relaxed">{role.summary}</p>
+                {role.caseStudy && <CaseStudyLink caseStudy={role.caseStudy} />}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

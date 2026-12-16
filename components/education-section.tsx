@@ -6,7 +6,7 @@ export function EducationSection() {
           <h2 className="lg:col-span-2 font-serif text-3xl font-semibold text-foreground">
             Education
           </h2>
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-3 max-w-xl">
             <p className="font-serif text-xl text-foreground">
               Oregon State University
             </p>

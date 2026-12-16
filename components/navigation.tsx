@@ -10,6 +10,7 @@ const navLinks = [
   { href: "/writing", label: "Writing" },
   { href: "/#community", label: "Community" },
   { href: "/#contact", label: "Contact" },
+  { href: "/resume", label: "Résumé" },
 ];
 
 export function Navigation() {
@@ -27,6 +28,12 @@ export function Navigation() {
 
   // The /resume page is a standalone document with its own toolbar.
   if (pathname === "/resume") return null;
+
+  // Over the home hero photo the nav is transparent, so its links need more
+  // contrast than the usual muted gray until the page scrolls.
+  const overPhoto = pathname === "/" && !isScrolled && !mobileMenuOpen;
+  const isCurrent = (href: string) =>
+    !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
 
   return (
     <header
@@ -53,7 +60,15 @@ export function Navigation() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                    aria-current={isCurrent(link.href) ? "page" : undefined}
+                    className={cn(
+                      "text-sm font-medium hover:text-foreground transition-colors",
+                      isCurrent(link.href)
+                        ? "text-foreground underline decoration-primary underline-offset-8"
+                        : overPhoto
+                          ? "text-foreground/90"
+                          : "text-muted-foreground"
+                    )}
                   >
                     {link.label}
                   </a>
@@ -96,7 +111,9 @@ export function Navigation() {
           <button
             className="md:hidden p-2 text-foreground"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label="Menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-menu"
           >
             <svg
               className="w-6 h-6"
@@ -125,12 +142,16 @@ export function Navigation() {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <ul className="md:hidden mt-4 pb-4 flex flex-col gap-4 border-t border-border pt-4">
+          <ul id="mobile-menu" className="md:hidden mt-4 pb-2 flex flex-col border-t border-border pt-2">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                  aria-current={isCurrent(link.href) ? "page" : undefined}
+                  className={cn(
+                    "block py-3 text-base font-medium hover:text-foreground transition-colors",
+                    isCurrent(link.href) ? "text-foreground" : "text-muted-foreground"
+                  )}
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {link.label}

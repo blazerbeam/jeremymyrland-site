@@ -20,10 +20,11 @@ export default function WorkPage() {
             <h1 className="font-serif text-5xl sm:text-6xl font-semibold tracking-tight text-foreground">
               Career
             </h1>
-            <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-3xl">
-              Staff PM and Director of Product. Enterprise HR at Nike. Platform
-              at Workday. Consumer search at Apple, Wayfair, and Nike.
-              Early-stage product at Jama, Constructor, and Viewpoint.
+            <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-xl">
+              15 years in product. Enterprise HR at Nike. Platform at Workday.
+              Consumer search at Apple, Wayfair, and Nike. Early-stage product
+              at Jama, Constructor, and Viewpoint. Across all of it, the work is
+              finding why a system isn&apos;t working and fixing it there.
             </p>
             <p className="mt-4 text-sm">
               <a href="/resume" className="font-medium text-primary hover:underline">

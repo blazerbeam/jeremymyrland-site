@@ -68,33 +68,43 @@ This project no longer uses v0. Claude Code edits files directly. The loop:
 
 ## Design system
 
-- Background `#0F1117`, cards `#1A1D27`, text `#F0EDE6`, accent green `#5C9E6E`
+- Colors live in `app/globals.css`: background `#15171D`, cards `#1F222B`, text
+  `#F0EDE6`, accent green `#5C9E6E`
 - Serif display for headings, sans-serif for body
-- Editorial / magazine feel
+- Editorial / magazine feel. Real artifacts carry the visuals: screenshots of live sites
+  in a plain browser frame (`components/project-card.tsx`), real photos.
+- Sections are cards or divided lists with a serif heading. No small uppercase labels
+  above headings, no pill tags, no side-stripe borders, no stat-box rows, no scroll
+  fade-ins.
 - Post pages: max-width 2xl, 17px body, 1.75 line-height
 
 ## Site structure
 
-Home page sections, in order: Hero (stats bar), The Journey (role timeline), The Work
-(case study cards), What I'm Building, Writing (3 newest posts), Community, Testimonials,
-Education, Contact, Footer ("Go Blazers. Go Beavs."). Separate pages: `/writing`,
-`/writing/[slug]`, and `/resume`.
+Home (`app/page.tsx`): wide photo hero with name and intro, Career card (company list
+plus one recommendation, links to `/work`), Building (Roost, then campaign site and Lake
+Oswego Review story, then fhpto.org and pairwise, then Writing with the 3 newest posts),
+Community, Contact, Footer ("Go Blazers. Go Beavs.").
+
+`/work` is the career page: role list (`components/work-section.tsx`), recommendations,
+education, contact. Separate pages: `/writing`, `/writing/[slug]`, and `/resume`.
 
 Case studies render once for the whole page through `CaseStudyProvider` in
-`components/case-study-modal.tsx`. Journey and Work open them with `useOpenCaseStudy()`.
+`components/case-study-modal.tsx`. The Work list opens them with `useOpenCaseStudy()`.
 Add a new case study to the `caseStudies` list there, not as a modal inside a section.
 
-Nav: left "Jeremy Myrland" (home). Right: Journey, Work, Building, Writing, Community,
-Contact, LinkedIn, GitHub.
+Nav: left "Jeremy Myrland" (home). Right: Career, Building, Writing, Community, Contact,
+Résumé, LinkedIn, GitHub.
 
 More detail in `docs/context.md`.
 
 ## What NOT to do (this is a PUBLIC repo)
 
-- **Do not commit private or job-hunt-sensitive material.** No phone number, no explicit
-  "target job title" language (a current employer may read this), no personnel specifics
-  (hiring/management details), no civic-ambition specifics. Civic content stays vague, on
-  the site and in the repo.
+- **Do not commit private or job-hunt-sensitive material.** No phone number, no
+  target job title anywhere on the site, including "Staff PM" or "Director of Product" as
+  a self-description (a current employer may read this; removed everywhere in Dec 2026), no personnel specifics
+  (hiring/management details), no civic-ambition specifics. The school board campaign is
+  public and shown as fact (site, press); what Jeremy would do in office, or any office
+  beyond it, stays off the site.
 - Private and strategic context (post pipeline, career targets, contacts held in reserve)
   is kept **outside this repo** (in Jeremy's Drive). If any of it needs to live locally,
   put it under `docs/local/`, which is gitignored, never in a tracked file.
