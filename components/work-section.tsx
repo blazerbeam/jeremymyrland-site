@@ -44,7 +44,7 @@ const roles: Role[] = [
     summary:
       "Led 9 PMs across the US, Canada and Ireland on the platform layer that connects Workday's products and partners.",
     outcomes: [
-      "Owned the platform layer behind 90+ payroll partner integrations, a universal header for acquired products, and a mobile web view platform.",
+      "Owned the platform layer behind payroll partner integrations, a universal header for acquired products, and a mobile web view platform.",
       "Grew the group from 3 PMs to 9 and gave it a shared vision and operating model.",
       "Consolidated CI into GitHub Actions and cut CI test time in half.",
     ],

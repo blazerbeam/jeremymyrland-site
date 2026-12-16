@@ -35,7 +35,7 @@ const experience = [
     dates: "2022–2025",
     bullets: [
       "Built two PM teams from scratch simultaneously; grew the Interoperability team from 3 to 9 PMs across the US, Canada, and Ireland.",
-      "Defined the vision and roadmap for the platform as Workday's ecosystem connective tissue: 90+ payroll partner API integrations, a universal header for acquisitions, and a mobile web view platform.",
+      "Defined the vision and roadmap for Workday's platform layer: payroll partner API integrations, a universal header for acquisitions, and a mobile web view platform.",
       "Ran Delivery as a force multiplier for UI Platform: GitHub Actions CI consolidation, observability frameworks, and quality guardrails, with a north star of saving developer time.",
       "Hired and developed a distributed team and launched the org's first GenAI chatbot strategy.",
     ],

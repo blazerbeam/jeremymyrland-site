@@ -576,8 +576,7 @@ export function WorkdayCaseStudy() {
 
       <Section heading="Where it ended up">
         <P>
-          The platform layer became a core part of Workday&apos;s ecosystem: 90+ payroll partner
-          integrations, a universal header across acquired products, and a mobile web view
+          The platform layer became a core part of Workday&apos;s ecosystem: payroll partner integrations, a universal header across acquired products, and a mobile web view
           platform other teams built on. WebView Extend launched to all customers after an early
           access program. On the Delivery side we consolidated CI into GitHub Actions, cut CI test
           time in half and reduced pipeline failures. I also set the organization&apos;s first
