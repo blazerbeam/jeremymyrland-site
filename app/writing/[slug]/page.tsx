@@ -57,7 +57,7 @@ export default async function PostPage({
 
   return (
     <main className="min-h-screen bg-background pt-24 pb-16">
-      <article className="mx-auto max-w-2xl px-6">
+      <article className="mx-auto max-w-[38rem] px-6">
         {/* Back Link */}
         <Link
           href="/writing"
@@ -74,12 +74,15 @@ export default async function PostPage({
                 year: "numeric",
                 month: "long",
                 day: "numeric",
+                // Post dates are calendar dates; reading them as UTC keeps
+                // them from slipping back a day in US time zones.
+                timeZone: "UTC",
               })}
             </time>
             <span className="text-border">·</span>
             <span>{post.readingTime}</span>
           </div>
-          <h1 className="font-serif text-3xl md:text-4xl font-semibold text-foreground leading-tight">
+          <h1 className="font-serif text-3xl md:text-4xl font-semibold text-foreground leading-tight text-balance">
             {post.title}
           </h1>
         </header>
@@ -89,7 +92,7 @@ export default async function PostPage({
           <ReactMarkdown
             components={{
               h2: ({ children }) => (
-                <h2 className="font-serif text-2xl font-semibold text-foreground mt-12 mb-4">
+                <h2 className="font-serif text-2xl font-semibold text-foreground mt-12 mb-4 text-balance">
                   {children}
                 </h2>
               ),
@@ -121,20 +124,21 @@ export default async function PostPage({
                   );
                 }
 
-                // Check if this is the first paragraph (TL;DR)
+                // The first paragraph is the post's lead (often a TL;DR), set
+                // larger instead of boxed.
                 const parent = node?.position?.start;
                 const isFirstParagraph = parent?.line === 1;
 
                 if (isFirstParagraph) {
                   return (
-                    <p className="text-[18px] leading-[1.75] text-foreground/85 mb-8 border-l-[3px] border-primary pl-5 py-4 bg-foreground/[0.03] rounded-r">
+                    <p className="font-serif text-xl leading-relaxed text-foreground mb-8">
                       {children}
                     </p>
                   );
                 }
 
                 return (
-                  <p className="text-[17px] leading-[1.75] text-foreground/85 mb-6">
+                  <p className="text-[18px] leading-[1.75] text-foreground/85 mb-6">
                     {children}
                   </p>
                 );
@@ -148,17 +152,17 @@ export default async function PostPage({
                 <em className="italic text-foreground/85">{children}</em>
               ),
               blockquote: ({ children }) => (
-                <blockquote className="border-l-4 border-primary pl-6 my-6 italic text-foreground/80">
+                <blockquote className="my-8 pl-6 font-serif text-xl italic leading-relaxed text-foreground/90">
                   {children}
                 </blockquote>
               ),
               ul: ({ children }) => (
-                <ul className="list-disc list-outside pl-6 mb-6 text-[17px] leading-[1.75] text-foreground/85 space-y-2 md:space-y-4">
+                <ul className="list-disc list-outside pl-6 mb-6 text-[18px] leading-[1.75] text-foreground/85 space-y-2 md:space-y-4">
                   {children}
                 </ul>
               ),
               ol: ({ children }) => (
-                <ol className="list-decimal list-outside pl-6 mb-6 text-[17px] leading-[1.75] text-foreground/85 space-y-2 md:space-y-4">
+                <ol className="list-decimal list-outside pl-6 mb-6 text-[18px] leading-[1.75] text-foreground/85 space-y-2 md:space-y-4">
                   {children}
                 </ol>
               ),
