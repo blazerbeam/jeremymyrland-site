@@ -73,11 +73,11 @@ This project no longer uses v0. Claude Code edits files directly. The loop:
   `#F0EDE6`, accent green `#5C9E6E`
 - Serif display for headings, sans-serif for body
 - Editorial / magazine feel. Real artifacts carry the visuals: screenshots of live sites
-  in a plain browser frame (`components/project-card.tsx`), real photos.
+  under a plain address bar (`components/project-card.tsx`), real photos.
 - Sections are cards or divided lists with a serif heading. No small uppercase labels
   above headings, no pill tags, no side-stripe borders, no stat-box rows, no scroll
   fade-ins.
-- Post pages: max-width 2xl, 17px body, 1.75 line-height
+- Post and case study pages: 38rem column, 18px body, 1.75 line-height
 
 ## Site structure
 
@@ -87,11 +87,13 @@ Oswego Review story, then fhpto.org and pairwise, then Writing with the 3 newest
 Community, Contact, Footer ("Go Blazers. Go Beavs.").
 
 `/work` is the career page: role list (`components/work-section.tsx`), recommendations,
-education, contact. Separate pages: `/writing`, `/writing/[slug]`, and `/resume`.
+education, contact. Case studies at `/work/[slug]`. Separate pages: `/writing`,
+`/writing/[slug]`, and `/resume`.
 
-Case studies render once for the whole page through `CaseStudyProvider` in
-`components/case-study-modal.tsx`. The Work list opens them with `useOpenCaseStudy()`.
-Add a new case study to the `caseStudies` list there, not as a modal inside a section.
+Case studies are pages at `/work/[slug]` (`app/work/[slug]/page.tsx`), with their content in
+`components/case-studies.tsx`. Add a new one to the `caseStudies` list there and link it
+from its role in `components/work-section.tsx`. Write each in prose with its own shape: no
+bold-label bullet lists, no closing lesson lines.
 
 Nav: left "Jeremy Myrland" (home). Right: Career, Building, Writing, Community, Contact,
 Résumé, LinkedIn, GitHub.

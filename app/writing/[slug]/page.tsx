@@ -124,6 +124,13 @@ export default async function PostPage({
                   );
                 }
 
+                // An image renders as a <figure>, which can't sit inside a <p>
+                // (the invalid nesting broke hydration). Drop the wrapper.
+                const hasImage = node?.children?.some(
+                  (child) => child.type === "element" && child.tagName === "img"
+                );
+                if (hasImage) return <>{children}</>;
+
                 // The first paragraph is the post's lead (often a TL;DR), set
                 // larger instead of boxed.
                 const parent = node?.position?.start;

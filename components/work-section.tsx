@@ -1,6 +1,4 @@
-"use client";
-
-import { useOpenCaseStudy } from "./case-study-modal";
+import Link from "next/link";
 
 type Role = {
   company: string;
@@ -8,7 +6,7 @@ type Role = {
   dates: string;
   summary: string;
   outcomes?: string[];
-  caseStudy?: { id: string; label: string };
+  caseStudy?: { slug: string; label: string };
 };
 
 const roles: Role[] = [
@@ -23,7 +21,7 @@ const roles: Role[] = [
       "Moved employee document management from ServiceNow into Workday: $750K saved plus $200K a year. Employees self-serve most documents instead of filing tickets.",
       "Built a personal AI chief-of-staff agent that keeps PRDs current, writes my Jira tickets, maps cross-team dependencies, and drafts monthly and quarterly updates. Saves 5+ hours a week.",
     ],
-    caseStudy: { id: "nike-onboarding", label: "How we cut time to start from 15 days to 3" },
+    caseStudy: { slug: "nike-onboarding", label: "How we cut time to start from 15 days to 3" },
   },
   {
     company: "Roost",
@@ -36,7 +34,7 @@ const roles: Role[] = [
       "Magic-link sign-in, and privacy each family controls, enforced in the database.",
       "Rebuilt the permissions model with the product live. Directory reads went from about 5.5 seconds to 0.7.",
     ],
-    caseStudy: { id: "roost-roster", label: "Rebuilding onboarding when the roster went away" },
+    caseStudy: { slug: "roost-roster", label: "Rebuilding onboarding when the roster went away" },
   },
   {
     company: "Workday",
@@ -49,7 +47,7 @@ const roles: Role[] = [
       "Grew the group from 3 PMs to 9 and gave it a shared vision and operating model.",
       "Consolidated CI into GitHub Actions and cut CI test time in half.",
     ],
-    caseStudy: { id: "workday", label: "Building the team before building the product" },
+    caseStudy: { slug: "workday", label: "Turning three PMs into a platform team" },
   },
   {
     company: "Wayfair",
@@ -60,7 +58,7 @@ const roles: Role[] = [
       "$100M+ in incremental global revenue, $65M+ of it in the US, with no major incidents.",
       "When early tests fell short on relevance, broadened nearest-neighbor retrieval, tuned ranking, and re-ranked on clickstream data.",
     ],
-    caseStudy: { id: "wayfair", label: "Neural search across 5 markets without breaking anything" },
+    caseStudy: { slug: "wayfair", label: "Neural search across 5 markets without breaking anything" },
   },
   {
     company: "Apple",
@@ -92,7 +90,7 @@ const roles: Role[] = [
       "Search Preview drove $50M+ in incremental revenue in its first few months, at 6%+ conversion against a 3% baseline.",
       "Manual merchandising fell from about 85% of top queries to about 5%, helped by tooling that showed merchants why the algorithm ranked what it did.",
     ],
-    caseStudy: { id: "nike-search", label: "How a platform team shipped a $50M feature it didn't own" },
+    caseStudy: { slug: "nike-search", label: "How a platform team shipped a $50M feature it didn't own" },
   },
 ];
 
@@ -103,30 +101,28 @@ const earlyRoles: Role[] = [
     title: "Product Manager",
     dates: "2012–2016",
     summary: "First PM. First agile company certified to ISO 26262 for automotive.",
-    caseStudy: { id: "jama", label: "Finding the right customer" },
+    caseStudy: { slug: "jama", label: "Finding the right customer" },
   },
   {
     company: "Viewpoint",
     title: "International Product Manager",
     dates: "2010–2012",
     summary: "Launched a US construction ERP in Australia and Canada, and recommended against India until the product was ready.",
-    caseStudy: { id: "viewpoint", label: "Rebuilding trust in the field" },
+    caseStudy: { slug: "viewpoint", label: "Rebuilding trust in the field" },
   },
 ];
 
 function CaseStudyLink({ caseStudy }: { caseStudy: NonNullable<Role["caseStudy"]> }) {
-  const open = useOpenCaseStudy();
   return (
-    <button
-      type="button"
-      onClick={() => open(caseStudy.id)}
-      className="group mt-4 block text-left text-sm font-medium text-primary hover:text-primary/80 transition-colors"
+    <Link
+      href={`/work/${caseStudy.slug}`}
+      className="group mt-4 inline-block py-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
     >
       {caseStudy.label}
       <span aria-hidden="true" className="ml-2 inline-block transition-transform group-hover:translate-x-1 motion-reduce:transition-none">
         →
       </span>
-    </button>
+    </Link>
   );
 }
 

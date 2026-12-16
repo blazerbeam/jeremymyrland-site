@@ -51,7 +51,7 @@ const sideProjects: Project[] = [
     role: "Group prioritization, two options at a time",
     // The hosted app is paused on purpose, so the card links to the code.
     href: "https://github.com/blazerbeam/pairwise",
-    domain: "pairwise.one",
+    domain: "github.com/blazerbeam/pairwise",
     image: "/images/home/pairwise.jpg",
     alt: "The Pairwise landing page",
     stack: ["Paused", "code on GitHub"],
@@ -97,8 +97,7 @@ export default function Home() {
             <p className="mt-6 text-lg text-foreground/80 leading-relaxed max-w-md">
               Product leader. 15 years in product: HR technology at Nike,
               platform at Workday, search at Apple, Wayfair, and Nike. On nights
-              and weekends I build things for my community in Lake Oswego. Here
-              is what&apos;s live.
+              and weekends I build things for my community in Lake Oswego.
             </p>
             <p className="mt-4 flex gap-6 text-sm font-medium">
               <Link href="/work" className="inline-block py-2 text-primary hover:text-primary/80 transition-colors">
@@ -113,9 +112,9 @@ export default function Home() {
       </section>
 
       {/* Career */}
-      <section id="career" className="px-6 pb-8">
+      <section id="career" className="px-6 pt-4 pb-8">
         <div className="mx-auto max-w-6xl">
-          <div className="rounded-xl border border-border bg-card p-6 sm:p-10">
+          <div className="border-t border-border pt-10">
             <div className="grid lg:grid-cols-5 gap-8 lg:gap-12">
               <div className="lg:col-span-2">
                 <h2 className="font-serif text-3xl font-semibold text-foreground">
@@ -126,15 +125,24 @@ export default function Home() {
                   time to start from 15 days to 3. Before that, ML search that
                   drove $50M+ at Nike and $100M+ at Wayfair.
                 </p>
-                <Link
-                  href="/work"
-                  className="group mt-6 inline-flex items-baseline gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
-                >
-                  Full career story and case studies
-                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none">
-                    →
-                  </span>
-                </Link>
+                <ul className="mt-5 space-y-1 text-sm font-medium">
+                  <li>
+                    <Link
+                      href="/work/nike-onboarding"
+                      className="inline-block py-1.5 text-primary hover:text-primary/80 transition-colors"
+                    >
+                      How we cut time to start from 15 days to 3
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/work"
+                      className="inline-block py-1.5 text-primary hover:text-primary/80 transition-colors"
+                    >
+                      Full career story and all case studies
+                    </Link>
+                  </li>
+                </ul>
                 <figure className="mt-10 pt-6 border-t border-border">
                   <blockquote className="font-serif text-lg text-foreground leading-snug">
                     &ldquo;{testimonials[0].quote}&rdquo;

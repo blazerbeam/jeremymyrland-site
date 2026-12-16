@@ -157,7 +157,7 @@ const community = [
     detail: "Class 48 Fellow, 2026–27",
   },
   { org: "Lake Oswego Schools Foundation", detail: "Vice President" },
-  { org: "Forest Hills PTO", detail: "President, 2026–27" },
+  { org: "Forest Hills PTO", detail: "Vice President 2025–26, President since 2026" },
   {
     org: "Special Olympics Oregon",
     detail: "Super Plunger, $10,000+ raised",

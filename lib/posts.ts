@@ -27,7 +27,7 @@ export const posts: Post[] = [
 
 ---
 
-Roost is a parent directory. It's live at seven schools in Lake Oswego, about 2,350 families, and I build it on nights and weekends.
+Roost is a parent directory. It's live at seven schools in Lake Oswego, about 2,350 families as I write this, and I build it on nights and weekends.
 
 Most school directories work the same way underneath. The school has a roster with parents, kids, grades and teachers. The PTO gets a copy, loads it, and families show up already put together. A parent signs in, checks that it's right, maybe fixes a typo, and they're done.
 
@@ -86,7 +86,7 @@ That's what I just built for seven schools. I wasn't planning to do it this fall
       "I recorded the entire founder video and never turned the screen recording on. What making twelve product videos for Roost taught me about the patience real users actually have.",
     image: "/images/writing/twelve-videos-in-a-week/poster.jpg",
     embedTitle:
-      "Why I built Roost — a parent directory for school communities",
+      "Why I built Roost: a parent directory for school communities",
     content: `I recorded the entire founder video and never turned the screen recording on. Figured that out on the third take.
 
 That kind of week.
@@ -111,7 +111,7 @@ I also wrote the same instructions out as a text prompt and reran it on every pr
 
 I used [Descript](https://descript.cello.so/GMLSvfwBagy), and I'm glad I did.
 
-What it does well is let you edit video by editing the transcript. Delete a sentence, the video loses the sentence. Cut the "um," it's gone. Move a paragraph and the footage moves with it. If you think in text — and I do — that's most of the battle. It turned something I assumed would take weeks into about a week.
+What it does well is let you edit video by editing the transcript. Delete a sentence, the video loses the sentence. Cut the "um," it's gone. Move a paragraph and the footage moves with it. If you think in text, and I do, that's most of the battle. It turned something I assumed would take weeks into about a week.
 
 Not all of it was smooth. The timeline editor fought me more than once, usually right when I was tired and wanted to be done. Layer ordering in particular: overlay text has to be applied after any zoom or reframe work, or it doesn't show up, and there's nothing that tells you that. You just get a video with no text on it and no idea why.
 
@@ -229,7 +229,7 @@ Then I put up a slide that said "BUT, we also do all of this..." and listed the 
 
 That's the part of the talk that landed. Every time.
 
-The five skills above the line described a strategist. The list below described a clerk. Same person, same job title, two different jobs. The difference was almost entirely a choice about how you showed up.
+The five skills described a strategist and the list below described a clerk, and both described the same people with the same title. The difference was mostly how they chose to show up.
 
 Toward the end I introduced Business Model Canvas. A simple one-page framework for mapping how a business actually works. Customer segments, value proposition, channels, revenue, cost. I told them: here's a tool that forces you out of the spec doc and into the business question. Use it once and you'll see the conversation shift. People who used to talk past you will start asking what you think.
 
@@ -253,7 +253,7 @@ This isn't the first time a role has compressed. It won't be the last.
 
 BAs got absorbed into product. Designers got absorbed into product designers, then into design systems people who also build. DevOps wasn't a role, then it was a role, then it dissolved into "every engineer ships their own infrastructure now." QA teams got absorbed into engineering teams that test their own work.
 
-Every ten or fifteen years, the work that defined a role gets pulled up one rung. The skills don't disappear. They get folded into the role above. The people who saw it coming had time to adapt. The ones who didn't, didn't.
+Every ten or fifteen years, the work that defined a role gets pulled up one rung. The skills don't disappear. They get folded into the role above. The people who saw it coming had time to adapt.
 
 In 2015 I was watching it happen to BAs. The part of their job that was repeatable was getting automated, templated, or absorbed into PM. The part that was strategic was already PM work. They could either claim the strategic half or watch the role shrink.
 
@@ -265,7 +265,7 @@ We were talking about how we work now. Both of us prototype. Both of us write co
 
 At some point one of us said it, and the other agreed: if you're a PM today and you can't build the first version yourself, you're getting funneled.
 
-Engineering is no longer the constraint. That doesn't mean engineers don't matter. They matter more. It means the bottleneck has moved. The bottleneck used to be "we have an idea but we can't build it." The bottleneck now is "we have too many ideas and not enough clarity about which one is real." The PRD isn't the work anymore. The prototype is.
+Engineers matter as much as ever, but the bottleneck has moved. It used to be "we have an idea but we can't build it." Now it's "we have too many ideas and not enough clarity about which one is real." More of a PM's work happens in the prototype now, and less in the PRD.
 
 ## Five skills became six
 
@@ -273,13 +273,13 @@ If I gave that 2015 talk to a room of PMs today, I'd keep all five skills. Visio
 
 I'd add one.
 
-**Builder.** You can produce a working version of the thing you're proposing. Not a spec, not a wireframe, not a Figma. A thing that runs. Maybe ugly, maybe scoped to one user, maybe held together with prompts and duct tape. But it runs.
+**Builder.** You can produce a working version of the thing you're proposing, something that runs. It might be ugly, scoped to one user, or held together with prompts and duct tape.
 
 The new skill is the one most PMs don't have yet. Same shape as the gap BAs had with business models in 2015.
 
-I built bethere.community for school PTOs. I built inkind.one for nonprofit gala procurement. Both are live. Both started as my own ideas, prototyped on weekends, with no engineer in sight until I needed help scaling. Five years ago I could not have done either of those. Now I can do both, and so can a lot of other people if they choose to.
+I built bethere.community for school PTOs. I built inkind.one for nonprofit gala procurement. Both went live. Both started as my own ideas, prototyped on weekends, with no engineer in sight until I needed help scaling. Five years ago I could not have done either of those. Now I can do both, and so can a lot of other people if they choose to.
 
-The PMs I see thriving right now all have this skill. The ones struggling are still writing PRDs and waiting for an engineer to build it.
+The PMs I see thriving right now all have this skill.
 
 ## So
 
@@ -340,7 +340,7 @@ So Array sat on Heroku and quietly stopped sitting on Heroku.
 
 ## The 2026 rebuild
 
-Eleven years later, I rebuilt it. Solo. About six hours of build time across five evening sessions. The product is at [pairwise.one](https://pairwise.one). Anyone can sign up.
+Eleven years later, I rebuilt it. Solo. About six hours of build time across five evening sessions. It went live at pairwise.one.
 
 The stack: v0 for code generation, Vercel for hosting, Supabase for the database and auth. Next.js, TypeScript, Tailwind, shadcn. Boring choices, all of them. That's the point.
 
@@ -368,7 +368,7 @@ The first three landed with iteration. The fourth never rendered correctly. The 
 
 I shipped it without the fills. Called it out, moved on.
 
-That moment crystallized the most useful insight of the build. There's a band of work where the prompt-and-paste rhythm stops paying. Visual nuance. Z-order debugging. State bugs that need you to look at the rendered output, look at the code, adjust, look again. The copy-paste loop adds 30 to 60 seconds per cycle. After six cycles on the same component, the latency itself is the bottleneck.
+That moment taught me the most useful thing of the build. There's a band of work where the prompt-and-paste rhythm stops paying. Visual nuance. Z-order debugging. State bugs that need you to look at the rendered output, look at the code, adjust, look again. The copy-paste loop adds 30 to 60 seconds per cycle. After six cycles on the same component, the latency itself is the bottleneck.
 
 Same lesson with the undo feature I tried to add in session five. I'd been testing my own product, voted on a pair, immediately wanted to change my mind. Felt like an obvious add. Three iterations in, the AI produced a genuinely thoughtful diagnosis of the root cause: a stray timeout in the vote handler that wasn't getting cleaned up, leaving a pending callback that fired after the undo and corrupted state. The fix it proposed was textbook. It didn't work.
 
@@ -378,7 +378,7 @@ I cut the feature, logged it as a backlog item, moved on. The diagnosis was good
 
 Mid-session five I named something that had been quietly true the whole build.
 
-I was sitting in the middle of two AIs that couldn't talk to each other. Claude on one side, helping me think through what to build, what to prompt, how to read the output. v0 on the other side, doing the building. Me copying and pasting between them, playing connective tissue.
+I was sitting in the middle of two AIs that couldn't talk to each other. Claude on one side, helping me think through what to build, what to prompt, how to read the output. v0 on the other side, doing the building. Me copying and pasting between them, playing courier.
 
 For the first 80% of the build, that loop is fine. It's even pleasant. You get to think about what you want, hand off the typing, review at human speed. The friction is invisible because the work is shaped right for it. Scaffold a component. Generate a schema. Wire an integration. One-shot prompts that produce visible output.
 
@@ -394,21 +394,17 @@ The first 80% is transformed. Auth, schema, scaffolding, deployment. The whole p
 
 The last 20% is where the toolchain runs out. Visual nuance, state debugging, anything that requires looking at the code in context. These need a tighter loop than prompt-and-paste.
 
-And the POC-to-shipped gap is still the hardest gap in product development. AI compresses the path to POC dramatically. It does less to compress the path from POC to production. The 2015 team got stuck at exactly that gap. The 2026 build cleared it, but only because shipping was the explicit non-negotiable from prompt one. The toolchain didn't make shipping inevitable. It just made it possible.
+And the POC-to-shipped gap is still the hardest gap in product development. AI compresses the path to POC dramatically. It does less to compress the path from POC to production. The 2015 team got stuck at exactly that gap. The 2026 build cleared it, but only because shipping was the explicit non-negotiable from prompt one. The tools made shipping possible. Deciding to ship was still on me.
 
 The 2015 wall was made of headcount and runway and roadmap politics, and no individual on the team could move it. The 2026 wall is made of judgment calls. When to switch tools. When to cut a feature. When to stop iterating and ship with a known gap.
 
-Those are PM problems. They don't require five people and a war room. They require one person willing to make the call.
+Those are PM problems, and one person willing to make the call can handle them.
 
-## Try it
+## Where it is now
 
-Pairwise is live at [pairwise.one](https://pairwise.one). Sign up, create a pairwise, share it with a few people, see what comes out.
+I paused the hosted version in November 2026, so sign-up and voting at pairwise.one don't work right now. The code is public at [github.com/blazerbeam/pairwise](https://github.com/blazerbeam/pairwise). The known gaps from launch are still there: no pastel quadrant fills, no undo on votes, and an intermittent first-load issue on voter URLs in incognito.
 
-Known gaps, in case you find them: the scatter quadrants don't have the pastel fills I wanted. There's no undo on votes. There's an intermittent first-load issue on voter URLs in incognito that I haven't been able to reproduce on demand. Repo will go public shortly.
-
-If you break it, tell me. That's the most useful thing you can do.
-
-*Update, November 2026: the hosted version is paused, so sign-up and voting at pairwise.one don't work right now. The code is public at [github.com/blazerbeam/pairwise](https://github.com/blazerbeam/pairwise).*`,
+Since writing this I've moved my building to Claude Code, the direct coding loop I describe above.`,
   },
   {
     slug: "know-what-you-have",
@@ -417,21 +413,17 @@ If you break it, tell me. That's the most useful thing you can do.
     readingTime: "8 min",
     summary:
       "Most workforce planning still treats talent as something you go get from outside. The better starting point is understanding what you already have, and building the systems and trust to make that visible.",
-    content: `**TL;DR.** Most organizations run workforce planning reactively or on a calendar. Neither approach sees what's already inside. Capability-led planning flips that. You understand what your people can actually do before you go hire for what you don't have. The hard part isn't the idea. It's scale, trust, and managers willing to let go.
+    content: `**TL;DR.** Most organizations run workforce planning reactively or on a calendar. Neither approach sees what's already inside. Capability-led planning flips that. You understand what your people can do before you go hire for what you don't have. The hard parts are scale, trust, and managers willing to let go.
 
 ---
 
 Most workforce plans start the same way. Leadership sets a strategy. Finance builds a model. HR gets headcount targets. Recruiting starts filling seats.
 
-It works until it doesn't.
-
 The strategy assumes the talent exists, that you can hire fast enough, that the skills you need are available in the market. Sometimes all three are true. A lot of times, they're not. And by the time you find out, you're already behind.
 
 There's a different way to think about this. It starts by looking inward before you look outward.
 
-## From reactive to predictive: a quick detour into heavy equipment
-
-Bear with me for a second.
+## From reactive to predictive: a detour into heavy equipment
 
 The way organizations manage large equipment has gone through three distinct phases.
 
@@ -439,21 +431,19 @@ The way organizations manage large equipment has gone through three distinct pha
 
 **The second was scheduled maintenance.** You don't wait for the breakdown. You pull equipment out of rotation at regular intervals, whether it needs it or not. More predictable. Fewer emergencies. But inherently conservative. You're over-maintaining some equipment and under-maintaining others. You're using a calendar when you should be using data.
 
-**The third is where things get interesting: predictive maintenance.** Sensors on the equipment. Real-time diagnostics. Pattern recognition across thousands of machines over years of operation. The system tells you, with surprising accuracy, when something is likely to fail before it does. You intervene at the right time, not too early and not too late.
+**The third is predictive maintenance.** Sensors on the equipment. Real-time diagnostics. Pattern recognition across thousands of machines over years of operation. The system tells you, with surprising accuracy, when something is likely to fail before it does. You intervene at the right time, not too early and not too late.
 
-But here's what makes modern predictive maintenance actually work: it's not just the data. It's the people who run the equipment every day. The operator who knows that particular machine vibrates differently when it's hot. The mechanic who recognizes a sound before the sensor does. The data and the human knowledge work together. Neither one is enough on its own.
-
-That last part matters a lot for where this is going.
+Modern predictive maintenance also depends on the people who run the equipment every day. The operator who knows that particular machine vibrates differently when it's hot. The mechanic who recognizes a sound before the sensor does. The data and the human knowledge work together. Neither one is enough on its own.
 
 ## Where most workforce planning still lives
 
 Most organizations are somewhere between reactive and scheduled.
 
-Reactive looks like: a key person leaves, a project stalls, a hiring surge kicks off. The plan was fine until it wasn't.
+Reactive looks like: a key person leaves, a project stalls, a hiring surge kicks off.
 
 Scheduled looks like: annual headcount cycles, tied to budget seasons, built around org charts and job families. Better than reactive. Still slow. Still built around roles and headcount, not around what the organization can actually do.
 
-Both approaches treat talent as something you go get from outside, not something you understand and activate from within.
+Both approaches treat talent as something you go get from outside.
 
 ## The whiteboard version of this
 
@@ -461,43 +451,41 @@ When I took over a new team, one of the first things I did was get everyone in a
 
 What are you genuinely good at? What are you still working on? What do you love doing? What drains you?
 
-We didn't call it a skills inventory. That would have killed the mood. We called it getting to know each other. But that's exactly what it was.
+We called it getting to know each other. It was a skills inventory, but calling it that would have killed the mood.
 
 What came out of it was a baseline. A shared map of where we had strength, where we had overlap, where we had gaps. It helped us divide work more intentionally. It helped people lean into what they were good at instead of defaulting to whoever was least busy. Over time, as I got to know people better, I could see where the initial self-assessment was off. Usually because people had undersold themselves.
 
 It was manual. It was imperfect. It worked because there were five of us. I was not a VP with 250 people reporting to me. There was no system, no ongoing feed of information, no way to keep it current without constant one-on-ones and gut instinct.
 
-That's the problem. The idea was right. The execution didn't scale.
+The idea held up. Running it by hand only works for a small team.
 
-## What capability-led planning actually means
+## What capability-led planning means
 
 The shift I'm interested in is this: before you look at who you need to hire, understand what you already have.
 
-Not job titles. Not tenure. Actual capabilities: the skills, patterns, and approaches that show up in how people work, not just what their résumé says.
+That means capabilities: the skills, patterns, and approaches that show up in how people work, beyond what a job title, tenure or résumé says.
 
 The gap between "job title" and "what this person can actually do" is enormous in most organizations. And it creates real, concrete missed opportunities.
 
 Consider this. Right now, somewhere in a large organization, there's a retail employee on the sales floor who is finishing a master's degree in data science, or organizational psychology, or supply chain. That person is in the system as a sales associate. The org doesn't know what they're building. They might not think to mention it. When a relevant role opens up, the organization goes to market, pays a recruiter, waits three months, and brings someone in from outside.
 
-Hiring didn't fail. The org just couldn't see what it already had.
+The org couldn't see what it already had.
 
 When you close that gap, a few things change. Strategy gets more honest, built on execution capacity that actually exists, not optimistic hiring assumptions. Hidden options emerge: the PM who knows how to build a data pipeline, the analyst who came up through operations, the designer with a background in behavioral economics. Talent investment gets more targeted. You're not sending people to training because it checks a box. You're building a specific capability you've identified as critical to something real.
 
-## People need to be at the center of this. Full stop.
+## People need to be at the center of this
 
 I want to say something directly, because I keep running into this in strategic planning conversations.
 
 There's a tendency to focus almost entirely on what this means for the business. The efficiency gains. The planning accuracy. The reduced hiring costs. Those outcomes are real and they matter. But if the conversation never gets to what this means for the people inside the organization, you've already made a mistake. And you'll pay for it in trust.
 
-I've heard it directly: *"HR is only asking us to update our skills so they know who they can lay off."*
-
-That's the narrative that takes hold when employees don't understand what's happening or why. Once it takes hold, it's very hard to walk back. People stop engaging. The data gets worse. The whole system becomes less useful.
+Employees who don't understand what's happening or why can easily read a skills push as a way to decide who gets laid off. Once that story takes hold, it's very hard to walk back. People stop engaging. The data gets worse. The whole system becomes less useful.
 
 The only way around this is to make the value real for employees, not just leadership.
 
-Think about what it would mean to have a clear, evidence-based picture of your own capabilities. Not just what you think you're good at, but what your work actually shows. Most people underestimate themselves. Impostor syndrome is real. Self-assessment skews low. If a system could show you, with evidence, that you've been underselling yourself, that's not surveillance. That's a tool for your own career.
+Think about what it would mean to have a clear, evidence-based picture of your own capabilities. Not just what you think you're good at, but what your work actually shows. Most people underestimate themselves. Impostor syndrome is real. Self-assessment skews low. A system that could show you, with evidence, that you've been underselling yourself would be a tool for your own career.
 
-The goal isn't a company database built for workforce strategy decisions. It's a living picture of what people can do. One that's useful to them first, and useful to the organization as a result.
+The goal is a living picture of what people can do, useful to them first and to the organization as a result.
 
 ## Managers are the bridge, and they have to let go a little
 
@@ -507,43 +495,37 @@ In predictive maintenance, the data and the operator work together. The sensor c
 
 The same model applies here. At scale, you need systems and data to see across a large, complex workforce. But data alone won't tell you everything. Managers have context that no system can fully capture. That context needs to flow into the picture, not sit locked in someone's head.
 
-Here's the problem: managers often hold on too tight.
+Managers often hold on too tight.
 
 They know who their strong performers are. They've invested in them. They want to keep them. So they don't raise their hand when a great opportunity comes up elsewhere in the org. They protect what they've built, even when the person on their team might thrive somewhere else, or when someone else in the org desperately needs exactly that skill set.
 
 It cuts the other way too. A manager might highly value someone who is strategic, outgoing, and always thinking about the big picture, but undervalue the person who goes deep on one thing, executes with precision, and gets the hardest deliverables across the finish line. Both profiles matter. Just not always to the same team at the same time.
 
-When capability data flows more openly, with managers actively contributing to it and using it, a few things get better. People get matched to work that fits them, not just the team they happened to land on. Managers who've been hoarding talent lose the ability to do so, because the visibility is there. Employees who are ready for something different, or whose skills are genuinely more valuable somewhere else, have a path to make that case. Not because HR decided it, but because the data supports it.
+When capability data flows more openly, with managers actively contributing to it and using it, a few things get better. People get matched to work that fits them, not just the team they happened to land on. Managers who've been hoarding talent lose the ability to do so, because the visibility is there. Employees who are ready for something different, or whose skills are genuinely more valuable somewhere else, have a path to make that case, with data behind it.
 
-The manager isn't replaced in this model. They're essential to it. But they have to be willing to use the information in service of the person, not just in service of their own team's short-term needs.
+Managers stay essential in this model. They have to be willing to use the information in service of the person, not just in service of their own team's short-term needs.
 
 ## The honest challenge: scale breaks this fast
 
-Getting accurate skills data at scale is genuinely hard. I want to be clear about that, not sell past it.
+Getting accurate skills data at scale is hard.
 
-Start with who you're even counting. Most large organizations aren't working with a clean, unified employee population. They have full-time employees in multiple countries, contractors who've been embedded for years, outsourced functions, augmented labor that sits somewhere between vendor and team member. Each category comes with different data access, different privacy rules, and different levels of organizational visibility. In some regions, the legal constraints on what you can track, store, or act on are significant, and they're changing. Building a skills picture across that landscape isn't a data problem. It's a data, legal, and organizational design problem all at once.
+Start with who you're even counting. Most large organizations aren't working with a clean, unified employee population. They have full-time employees in multiple countries, contractors who've been embedded for years, outsourced functions, augmented labor that sits somewhere between vendor and team member. Each category comes with different data access, different privacy rules, and different levels of organizational visibility. In some regions, the legal constraints on what you can track, store, or act on are significant, and they're changing. Building a skills picture across that landscape is a data, legal, and organizational design problem all at once.
 
-Layer on top of that the reality most large organizations operate in. Ingrained processes that took years to build. Org structures that have been through multiple transformations. Teams that have learned to work around systems rather than with them. You're not dropping capability-led planning into a clean environment. You're introducing it into one that's already moving.
+Layer on top of that the reality most large organizations operate in. Ingrained processes that took years to build. Org structures that have been through multiple transformations. Teams that have learned to work around systems rather than with them. Capability-led planning goes into an environment that's already moving.
 
 Self-reported skills have obvious limits on their own. People overstate some things, understate others, and often don't know how to describe what they actually do in terms that match what the organization is looking for. Inferred skills are better in theory, but the models aren't perfect. They reflect what's visible digitally, which disadvantages people who do their best work in conversations, in rooms, and in relationships. Even when the data exists, job titles don't map cleanly to work, tenure doesn't predict capability, and the person with the most relevant experience for a new initiative might be buried three levels deep somewhere nobody is looking.
 
-None of this makes this approach impossible. But accuracy is a journey, not a launch feature. You build it carefully, start with the right use cases, be honest with people about what the data can and can't tell you, and keep investing in the feedback loops that make it better over time.
+None of this makes the approach impossible. Accuracy gets built over time. You build it carefully, start with the right use cases, be honest with people about what the data can and can't tell you, and keep investing in the feedback loops that make it better over time.
 
 ## What this looks like in practice
 
 I've been working through versions of this at a large, global organization. Connecting workforce decisions to skills, business needs, and future demand across a complex, multi-segment employee base that spans employment types, geographies, and functions. Most large companies are still in early innings. The tooling is improving. The data models are getting better. The organizational muscle for this kind of planning is still being built.
 
-But the direction is clear. The orgs that learn to see what their people can actually do will move faster and make better decisions with less guessing. And the people inside those orgs will have something most of them don't have now: a real, evidence-based picture of their own capability, and a path that reflects it.
+The direction seems clear to me. The orgs that learn to see what their people can actually do will move faster and make better decisions with less guessing. And the people inside those orgs will have something most of them don't have now: a real, evidence-based picture of their own capability, and a path that reflects it.
 
-That's the version of this worth building toward.
+The starting point is the same whether you're working with a whiteboard and five people or a platform and fifty thousand.
 
-It's not complicated to describe. It is hard to do. But the starting point is the same whether you're working with a whiteboard and five people or a platform and fifty thousand.
-
-Know what you have before you go looking for what you don't.
-
----
-
-*A note on how this was made: the ideas and experiences here are mine, built up over years of managing teams, building systems, and sitting in the planning sessions where these tensions actually play out. I used AI to help me structure and edit the writing. The thinking is mine. The polish had help.*`,
+Know what you have before you go looking for what you don't.`,
   },
 ];
 

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { posts } from '@/lib/posts'
+import { caseStudies } from '@/components/case-studies'
 
 const BASE_URL = 'https://jeremymyrland.com'
 
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: BASE_URL },
     { url: `${BASE_URL}/work` },
+    ...caseStudies.map(({ slug }) => ({ url: `${BASE_URL}/work/${slug}` })),
     { url: `${BASE_URL}/resume` },
     { url: `${BASE_URL}/writing`, ...(latestPost ? { lastModified: latestPost } : {}) },
     ...postEntries,
