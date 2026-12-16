@@ -19,17 +19,17 @@ export function ContactSection() {
             </p>
             <a
               href="mailto:jeremymyrland@gmail.com"
-              className="mt-4 inline-block font-serif text-2xl text-foreground underline decoration-primary/60 underline-offset-4 hover:decoration-primary transition-colors break-all"
+              className="mt-4 inline-block py-1 font-serif text-xl sm:text-2xl text-foreground underline decoration-primary/60 underline-offset-4 hover:decoration-primary transition-colors break-words"
             >
               jeremymyrland@gmail.com
             </a>
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+            <ul className="mt-4 flex flex-wrap gap-x-6 text-sm font-medium">
               {links.map((l) => (
                 <li key={l.label}>
                   <a
                     href={l.href}
                     {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="text-primary hover:text-primary/80 transition-colors"
+                    className="inline-block py-2 text-primary hover:text-primary/80 transition-colors"
                   >
                     {l.label}
                   </a>

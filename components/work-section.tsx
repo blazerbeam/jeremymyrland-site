@@ -19,7 +19,7 @@ const roles: Role[] = [
     summary:
       "Product strategy for the HR platform behind 75,000+ employees across retail, corporate, distribution and manufacturing, with Workday as the system of record.",
     outcomes: [
-      "Leading a global onboarding rebuild that replaces ServiceNow, Workday and manual steps with one Workday experience from offer to first pay. Time to start went from a 15-day minimum to 3 days in most cases. Live in the US, Canada and Mexico; China and India roll out through March 2027.",
+      "Leading a global onboarding rebuild that replaces ServiceNow, Workday and manual steps with one Workday experience from offer to first pay. Time to start went from a 15-day minimum to 3 days in most cases. Live in the US, Canada and Mexico, with China and India next.",
       "Moved employee document management from ServiceNow into Workday: $750K saved plus $200K a year. Employees self-serve most documents instead of filing tickets.",
       "Built a personal AI chief-of-staff agent that keeps PRDs current, writes my Jira tickets, maps cross-team dependencies, and drafts monthly and quarterly updates. Saves 5+ hours a week.",
     ],
@@ -34,6 +34,7 @@ const roles: Role[] = [
     outcomes: [
       "Live at 7 Lake Oswego schools, K-12, and the district education foundation. About 2,800 families.",
       "Magic-link sign-in, and privacy each family controls, enforced in the database.",
+      "Rebuilt the permissions model with the product live. Directory reads went from about 5.5 seconds to 0.7.",
     ],
   },
   {
@@ -43,8 +44,9 @@ const roles: Role[] = [
     summary:
       "Led 9 PMs across the US, Canada and Ireland on the platform layer that connects Workday's products and partners.",
     outcomes: [
-      "Set the interoperability vision behind hundreds of integrations: payroll, Adaptive Planning, Excel export, and partner and internal connections.",
-      "Closed the gap between Workday's mobile and desktop clients across the platform.",
+      "Owned the platform layer behind 90+ payroll partner integrations, a universal header for acquired products, and a mobile web view platform.",
+      "Grew the group from 3 PMs to 9 and gave it a shared vision and operating model.",
+      "Consolidated CI into GitHub Actions and cut CI test time in half.",
     ],
     caseStudy: { id: "workday", label: "Building the team before building the product" },
   },
@@ -53,7 +55,10 @@ const roles: Role[] = [
     title: "Associate Director, Search Platform",
     dates: "2021–2022",
     summary: "Replaced a legacy search engine with neural search across 5 international markets.",
-    outcomes: ["$100M+ in incremental global revenue, $65M+ of it in the US."],
+    outcomes: [
+      "$100M+ in incremental global revenue, $65M+ of it in the US, with no major incidents.",
+      "When early tests fell short on relevance, broadened nearest-neighbor retrieval, tuned ranking, and re-ranked on clickstream data.",
+    ],
     caseStudy: { id: "wayfair", label: "Neural search across 5 markets without breaking anything" },
   },
   {
@@ -84,7 +89,7 @@ const roles: Role[] = [
     summary: "Moved Nike.com search from legacy Endeca to an ML-driven platform.",
     outcomes: [
       "Search Preview drove $50M+ in incremental revenue in its first few months, at 6%+ conversion against a 3% baseline.",
-      "Manual merchandising fell from about 85% of top queries to about 5%.",
+      "Manual merchandising fell from about 85% of top queries to about 5%, helped by tooling that showed merchants why the algorithm ranked what it did.",
     ],
     caseStudy: { id: "nike-search", label: "How a platform team shipped a $50M feature it didn't own" },
   },
@@ -103,7 +108,7 @@ const earlyRoles: Role[] = [
     company: "Viewpoint",
     title: "International Product Manager",
     dates: "2010–2012",
-    summary: "Launched a US construction ERP in Australia and Canada.",
+    summary: "Launched a US construction ERP in Australia and Canada, and recommended against India until the product was ready.",
     caseStudy: { id: "viewpoint", label: "Rebuilding trust in the field" },
   },
 ];

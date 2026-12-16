@@ -100,11 +100,11 @@ export default function Home() {
               and weekends I build things for my community in Lake Oswego. Here
               is what&apos;s live.
             </p>
-            <p className="mt-6 flex gap-6 text-sm font-medium">
-              <Link href="/work" className="text-primary hover:text-primary/80 transition-colors">
+            <p className="mt-4 flex gap-6 text-sm font-medium">
+              <Link href="/work" className="inline-block py-2 text-primary hover:text-primary/80 transition-colors">
                 Career
               </Link>
-              <a href="/resume" className="text-primary hover:text-primary/80 transition-colors">
+              <a href="/resume" className="inline-block py-2 text-primary hover:text-primary/80 transition-colors">
                 Résumé
               </a>
             </p>
@@ -158,7 +158,7 @@ export default function Home() {
                         {c.detail}
                       </span>
                     </span>
-                    <span className="text-sm text-muted-foreground tabular-nums">
+                    <span className="shrink-0 whitespace-nowrap text-sm text-muted-foreground tabular-nums">
                       {c.years}
                     </span>
                   </li>
