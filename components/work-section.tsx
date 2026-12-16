@@ -40,7 +40,7 @@ const workHistory = [
     summary:
       "Led global team of 9 PMs across US, Canada, Ireland building the connective tissue for Workday's platform ecosystem.",
     outcomes: [
-      "Defined interoperability vision powering hundreds of platform integrations — payroll, Adaptive Planning, Excel export, and the ecosystem of partner and internal connections across Workday",
+      "Defined interoperability vision powering hundreds of platform integrations: payroll, Adaptive Planning, Excel export, and the ecosystem of partner and internal connections across Workday",
       "Delivered mobile and desktop client parity across the platform, removing a long-standing gap between how customers experienced Workday on different surfaces",
       "Made 6 hires, promoted 2, managed a team across 3 countries",
     ],
@@ -66,7 +66,7 @@ const workHistory = [
     summary:
       "Early employee at a search startup. Focused on growth and getting customers live fast.",
     outcomes: [
-      "Built pre-sales \"try it out\" tool — doubled trial engagement by letting prospects compare their legacy search directly against Constructor",
+      "Built pre-sales \"try it out\" tool that doubled trial engagement by letting prospects compare their legacy search directly against Constructor",
       "Cut customer onboarding from months to days by standardizing implementation workflows",
       "Helped land early customers including Sephora and Target Australia",
     ],
@@ -78,7 +78,7 @@ const workHistory = [
     summary:
       "Defined Apple's unified search strategy across retail, support, apps, and Siri.",
     outcomes: [
-      "Established 3-year federated search roadmap — bought in across product, ML, and marketing in a highly top-down environment",
+      "Established 3-year federated search roadmap, with buy-in across product, ML, and marketing in a highly top-down environment",
       "Connected search experiences across Apple.com, Apple Store app, Help, and Siri into a unified strategy for the first time",
       "Partnered with ML team to deploy predictive, context-aware results using collaborative filtering and relevance models",
     ],
@@ -100,7 +100,7 @@ const workHistory = [
     company: "Jama Software",
     title: "Product Manager",
     dates: "2012–2016",
-    summary: "First PM at Jama — 10,000 decisions logged in month one.",
+    summary: "First PM at Jama. 10,000 decisions logged in month one.",
     outcomes: [
       "First agile company ISO 26262 certified for automotive",
       "5x pipeline growth in one quarter",
@@ -147,19 +147,8 @@ export function WorkSection() {
   }, []);
 
   return (
-    <section id="work" ref={sectionRef} className="py-24 px-6">
+    <section id="work" ref={sectionRef} className="pt-16 pb-24 px-6">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-16">
-          <span className="text-xs font-semibold tracking-[0.2em] uppercase text-primary">
-            The Work
-          </span>
-          <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-3xl">
-            The through-line across every role is the same: take something
-            broken or disconnected, figure out why it&apos;s not working, and fix it
-            at the system level — not just the surface.
-          </p>
-        </div>
-
         <div className="relative">
           {/* Timeline line */}
           <div className="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-border hidden md:block" />

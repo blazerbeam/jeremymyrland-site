@@ -82,7 +82,7 @@ export default function Home() {
             alt="Jeremy Myrland outside in Lake Oswego"
             className="w-full h-full aspect-[4/3] md:aspect-auto object-cover object-[70%_20%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-background via-background/40 md:via-background/50 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-background via-background/40 to-transparent md:from-15% md:via-40% md:to-60%" />
           {/* Keeps the transparent nav legible over the bright leaves. */}
           <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-background/80 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background to-transparent" />
