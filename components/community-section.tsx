@@ -2,7 +2,7 @@ const roles = [
   {
     name: "Forest Hills PTO",
     role: "Vice President, now President",
-    years: "2025–27",
+    years: "2025–now",
     href: "https://fhpto.org/",
   },
   {
