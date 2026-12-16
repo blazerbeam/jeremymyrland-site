@@ -19,7 +19,7 @@ const roles = [
   {
     name: "Lake Oswego Schools Foundation",
     role: "Secretary, then Procurement Lead, now Vice President",
-    years: "",
+    years: "2024–now",
   },
   {
     name: "Children's Cancer Association",
