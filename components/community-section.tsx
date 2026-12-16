@@ -1,8 +1,8 @@
 const roles = [
   {
     name: "Forest Hills PTO",
-    role: "President",
-    years: "2026–27",
+    role: "Vice President, now President",
+    years: "2025–27",
     href: "https://fhpto.org/",
   },
   {
@@ -54,8 +54,16 @@ export function CommunitySection() {
             </h2>
             <p className="mt-4 text-muted-foreground leading-relaxed">
               Most of what I build started as a problem in one of these rooms.
-              The PTO directory became Roost. The foundation gala became
-              inkind.one.
+              The PTO directory became Roost. The foundation gala became{" "}
+              <a
+                href="https://inkind.one/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:text-primary/80 transition-colors"
+              >
+                inkind.one
+              </a>
+              .
             </p>
             <figure className="mt-8">
               <img

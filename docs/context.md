@@ -31,7 +31,7 @@ and workflows function together. Currently Principal PM, HR Global Technology at
 5. Contact (email address, résumé, LinkedIn, GitHub)
 6. Footer ("Go Blazers. Go Beavs.")
 
-Separate pages: `/work` (career, recommendations, education), `/writing`,
+Separate pages: `/work` (career, recommendations, education), `/work/[slug]` (case studies), `/writing`,
 `/writing/[slug]`, `/resume`.
 
 pairwise's hosted app is paused on purpose (its database is paused to stay on the free
@@ -41,7 +41,7 @@ plan). The card links to the GitHub repo and says so. Don't link to pairwise.one
 
 - Background `#15171D`, cards `#1F222B`, text `#F0EDE6`, accent green `#5C9E6E` (see `app/globals.css`)
 - Serif display headings, sans-serif body, editorial feel
-- Post pages: max-width 2xl, 17px body, 1.75 line-height
+- Post and case study pages: 38rem column, 18px body, 1.75 line-height
 
 ## Writing section
 

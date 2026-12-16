@@ -10,7 +10,7 @@ export type Project = {
   stack: string[];
 };
 
-// A screenshot of a real, live site in a plain browser frame. The site is the
+// A screenshot of a real, live site under a plain address bar. The site is the
 // visual; the caption underneath stays to one line of facts.
 export function ProjectCard({
   project,
@@ -26,12 +26,7 @@ export function ProjectCard({
       rel="noopener noreferrer"
       className="group block rounded-xl border border-border bg-card overflow-hidden transition-colors hover:border-foreground/30 focus-visible:outline-2 focus-visible:outline-primary"
     >
-      <div className="flex items-center gap-2 px-4 py-2.5 border-b border-border">
-        <span className="flex gap-1.5" aria-hidden="true">
-          <span className="w-2.5 h-2.5 rounded-full bg-foreground/15" />
-          <span className="w-2.5 h-2.5 rounded-full bg-foreground/15" />
-          <span className="w-2.5 h-2.5 rounded-full bg-foreground/15" />
-        </span>
+      <div className="px-4 py-2.5 border-b border-border">
         <span className="text-xs text-muted-foreground">{project.domain}</span>
       </div>
       <div className="overflow-hidden">

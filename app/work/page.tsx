@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { CaseStudyProvider } from "@/components/case-study-modal";
 import { WorkSection } from "@/components/work-section";
 import { TestimonialsSection } from "@/components/testimonials-section";
 import { EducationSection } from "@/components/education-section";
@@ -13,8 +12,7 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <CaseStudyProvider>
-      <main>
+    <main>
         <section className="pt-32 px-6">
           <div className="mx-auto max-w-6xl">
             <h1 className="font-serif text-5xl sm:text-6xl font-semibold tracking-tight text-foreground">
@@ -46,7 +44,6 @@ export default function WorkPage() {
         <TestimonialsSection />
         <EducationSection />
         <ContactSection />
-      </main>
-    </CaseStudyProvider>
+    </main>
   );
 }

@@ -7,7 +7,7 @@ const links = [
 export function ContactSection() {
   return (
     <section id="contact" className="px-6 pt-8 pb-24">
-      <div className="mx-auto max-w-6xl rounded-xl border border-border bg-card p-6 sm:p-10">
+      <div className="mx-auto max-w-6xl border-t border-border pt-10">
         <div className="grid lg:grid-cols-5 gap-6 lg:gap-12">
           <h2 className="lg:col-span-2 font-serif text-3xl font-semibold text-foreground">
             Get in touch

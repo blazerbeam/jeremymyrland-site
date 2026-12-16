@@ -19,7 +19,7 @@ const sourceSans = Source_Sans_3({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://jeremymyrland.com'),
-  title: 'Jeremy Myrland | Senior Product Leader',
+  title: 'Jeremy Myrland | Product leader',
   description: '15 years of product leadership at Nike, Workday, Wayfair, and Apple, plus Roost and other things I build in Lake Oswego.',
   // Icons come from the app/ file convention (icon.svg, icon.png, apple-icon.png).
   // The block that used to sit here pointed at four files that were never

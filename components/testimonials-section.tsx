@@ -21,27 +21,31 @@ export const testimonials = [
 ];
 
 export function TestimonialsSection() {
+  // Patti leads here; Stephen's quote already appears on the home page.
+  const [featured, ...rest] = [testimonials[1], testimonials[0], testimonials[2]];
   return (
     <section className="px-6 py-16">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-6xl border-t border-border pt-10">
         <h2 className="font-serif text-3xl font-semibold text-foreground">
           Recommendations
         </h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {testimonials.map((t) => (
-            <figure
-              key={t.name}
-              className="flex flex-col rounded-xl border border-border bg-card p-6"
-            >
-              <blockquote className="flex-1 text-foreground leading-relaxed">
+        <figure className="mt-8 max-w-3xl">
+          <blockquote className="font-serif text-2xl sm:text-3xl text-foreground leading-snug text-balance">
+            &ldquo;{featured.quote}&rdquo;
+          </blockquote>
+          <figcaption className="mt-4 text-muted-foreground">
+            {featured.name}, {featured.title}
+            {featured.context && <> ({featured.context})</>}
+          </figcaption>
+        </figure>
+        <div className="mt-12 grid gap-10 md:grid-cols-2 max-w-4xl">
+          {rest.map((t) => (
+            <figure key={t.name}>
+              <blockquote className="text-foreground leading-relaxed">
                 &ldquo;{t.quote}&rdquo;
               </blockquote>
-              <figcaption className="mt-5 pt-4 border-t border-border">
-                <p className="text-sm font-medium text-foreground">{t.name}</p>
-                <p className="mt-0.5 text-sm text-muted-foreground">
-                  {t.title}
-                  {t.context && <> ({t.context})</>}
-                </p>
+              <figcaption className="mt-3 text-sm text-muted-foreground">
+                {t.name}, {t.title}
               </figcaption>
             </figure>
           ))}
@@ -50,10 +54,9 @@ export function TestimonialsSection() {
           href="https://www.linkedin.com/in/jpmyrland/"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          className="mt-8 inline-block py-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
         >
           More recommendations on LinkedIn
-          <span aria-hidden="true" className="text-primary">→</span>
         </a>
       </div>
     </section>
