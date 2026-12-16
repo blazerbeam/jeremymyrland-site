@@ -32,10 +32,11 @@ const roles: Role[] = [
     summary:
       "A parent directory that replaces DirectorySpot. Built solo, from the data model to the iOS and Android apps.",
     outcomes: [
-      "Live at 7 Lake Oswego schools, K-12, and the district education foundation. About 2,800 families.",
+      "Live at 7 Lake Oswego schools, K-12, and the district education foundation. About 2,400 families.",
       "Magic-link sign-in, and privacy each family controls, enforced in the database.",
       "Rebuilt the permissions model with the product live. Directory reads went from about 5.5 seconds to 0.7.",
     ],
+    caseStudy: { id: "roost-roster", label: "Rebuilding onboarding when the roster went away" },
   },
   {
     company: "Workday",

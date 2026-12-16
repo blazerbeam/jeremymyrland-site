@@ -134,6 +134,7 @@ const caseStudies: { id: string; Content: () => React.JSX.Element }[] = [
   { id: "wayfair", Content: WayfairCaseStudy },
   { id: "jama", Content: JamaCaseStudy },
   { id: "workday", Content: WorkdayCaseStudy },
+  { id: "roost-roster", Content: RoostRosterCaseStudy },
 ];
 
 const OpenCaseStudyContext = createContext<(id: string | null) => void>(() => {});
@@ -583,6 +584,90 @@ export function WorkdayCaseStudy() {
           access program. On the Delivery side we consolidated CI into GitHub Actions, cut CI test
           time in half and reduced pipeline failures. I also set the organization&apos;s first
           GenAI chatbot strategy.
+        </P>
+      </Section>
+    </Study>
+  );
+}
+
+export function RoostRosterCaseStudy() {
+  return (
+    <Study
+      title="Rebuilding onboarding when the roster went away"
+      subtitle="What changed in Roost when our district could only share parent names and emails"
+      meta="Roost · October 2026 · Founder"
+    >
+      <Section heading="The change">
+        <P>
+          Roost was built on the usual model for school directories. The school gives the PTO a
+          roster with parents, kids, grades and teachers, and families show up already put
+          together. A parent signs in, checks it, and they&apos;re done.
+        </P>
+        <P>
+          On October 8 the district told PTOs what they could share this year: each parent&apos;s
+          first name, last name and email, for parents who hadn&apos;t opted out. No kids, no
+          grades, no teachers, and nothing about which adults belong to the same family. It landed
+          the week schools wanted to launch. Families would have to add themselves instead of
+          confirming what the school sent, so I rebuilt onboarding around that.
+        </P>
+      </Section>
+
+      <Section heading="What broke, and what I changed">
+        <Points
+          items={[
+            <>
+              <strong className="font-semibold">Matching by email.</strong>{" "}Parents give
+              different schools different addresses, and some couples share an inbox. My first
+              district import matched on email and created 46 duplicate parents. 27 of them got an
+              email asking them to add kids their family already had. Roost now checks names
+              before it creates anyone, and the duplicates were merged back.
+            </>,
+            <>
+              <strong className="font-semibold">A number I misread.</strong>{" "}After the first
+              invites, about 8% of parents signed in, and I read that as low interest. Part of it
+              was sign-in links that expired after an hour. With longer links and a reminder, one
+              school got ten sign-ins within a few hours.
+            </>,
+            <>
+              <strong className="font-semibold">A form that opened on the wrong school.</strong>{" "}
+              One parent wrote to her PTO that she could add her ninth grader but not her seventh
+              grader. Roost showed 15 parents in the same spot had signed in that day, and only 2
+              had added kids. I went through the whole welcome myself as a new parent, starting
+              from the email, and found the first screen after sign-in sent people to the
+              directory instead of to adding their kids.
+            </>,
+          ]}
+        />
+      </Section>
+
+      <Section heading="An order for PTO volunteers">
+        <P>
+          My first PTO check-in sorted every family into accurate groups, and volunteers had no
+          idea where to start. What schools use now is a short sequence of steps with a status on
+          each, ordered to prevent the problems I&apos;d already caused. Find people already in
+          Roost before adding anyone. Ask families who might have moved away before sending
+          invites. Ask for teachers before the welcome email, so nobody gets two requests.
+        </P>
+        <P>
+          Palisades was the first school to run it start to finish. 513 invites went out, and 27
+          parents signed in within 25 minutes, adding their kids and picking teachers as they went.
+        </P>
+      </Section>
+
+      <Section heading="What it set up">
+        <P>
+          I&apos;d been planning a free tier where any parent can start a directory for their
+          school, no PTO needed. The hard part was always that there&apos;s no roster, so families
+          add themselves. The district&apos;s change meant I built that for seven schools this
+          fall. Roost now reaches about 2,400 families.
+        </P>
+        <P>
+          <a
+            href="/writing/the-district-gave-us-names-and-emails"
+            className="font-medium text-primary hover:text-primary/80 transition-colors"
+          >
+            Read the full post
+          </a>
         </P>
       </Section>
     </Study>

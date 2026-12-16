@@ -12,7 +12,7 @@ const roost: Project = {
   domain: "roost.directory",
   image: "/images/home/roost.jpg",
   alt: "The Roost home page, with a phone showing the Trusted Help directory",
-  stack: ["7 schools", "about 2,800 families"],
+  stack: ["7 schools", "about 2,400 families"],
 };
 
 const campaign: Project[] = [

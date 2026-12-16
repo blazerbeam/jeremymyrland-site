@@ -13,7 +13,7 @@ const experience = [
     bullets: [
       "Built a modern parent directory replacing the incumbent (DirectorySpot), solo: the Postgres data model and row-level security, the Next.js web app, and native iOS and Android apps.",
       "Shipped it with AI coding agents, MCP tooling, and CLIs, with no CS background, while working full time at Nike.",
-      "7 paying schools in Lake Oswego, K-12, plus the district education foundation. About 2,800 families on web and mobile.",
+      "7 paying schools in Lake Oswego, K-12, plus the district education foundation. About 2,400 families on web and mobile.",
     ],
   },
   {
@@ -134,7 +134,7 @@ const products = [
   {
     name: "Roost",
     detail:
-      "Parent directory at roost.directory. 7 paying schools in Lake Oswego, K-12, plus the district education foundation. About 2,800 families, on iOS and Android.",
+      "Parent directory at roost.directory. 7 paying schools in Lake Oswego, K-12, plus the district education foundation. About 2,400 families, on iOS and Android.",
   },
   {
     name: "bethere.community",
