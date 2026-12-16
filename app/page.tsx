@@ -15,26 +15,15 @@ const roost: Project = {
   stack: ["7 schools", "about 2,400 families"],
 };
 
-const campaign: Project[] = [
-  {
-    name: "Jeremy for LO School Board",
-    role: "My campaign site",
-    href: "https://jeremyforloschools.com/",
-    domain: "jeremyforloschools.com",
-    image: "/images/home/campaign.jpg",
-    alt: "The campaign site home page",
-    stack: ["Position 1, election May 2027"],
-  },
-  {
-    name: "Lake Oswego Review",
-    role: "Covering my candidacy, December 2026",
-    href: "https://lakeoswegoreview.com/2026/12/09/foundation-vice-president-announces-lake-oswego-school-board-candidacy/",
-    domain: "lakeoswegoreview.com",
-    image: "/images/home/lake-oswego-review.jpg",
-    alt: "Lake Oswego Review headline: Foundation vice president announces Lake Oswego School Board candidacy",
-    stack: [],
-  },
-];
+const campaign: Project = {
+  name: "Jeremy for LO School Board",
+  role: "My campaign site",
+  href: "https://jeremyforloschools.com/",
+  domain: "jeremyforloschools.com",
+  image: "/images/home/campaign.jpg",
+  alt: "The campaign site home page",
+  stack: ["Position 1, election May 2027"],
+};
 
 const sideProjects: Project[] = [
   {
@@ -99,13 +88,10 @@ export default function Home() {
               platform at Workday, search at Apple, Wayfair, and Nike. On nights
               and weekends I build things for my community in Lake Oswego.
             </p>
-            <p className="mt-4 flex gap-6 text-sm font-medium">
+            <p className="mt-4 text-sm font-medium">
               <Link href="/work" className="inline-block py-2 text-primary hover:text-primary/80 transition-colors">
-                Career
+                Career and case studies
               </Link>
-              <a href="/resume" className="inline-block py-2 text-primary hover:text-primary/80 transition-colors">
-                Résumé
-              </a>
             </p>
           </div>
         </div>
@@ -185,17 +171,22 @@ export default function Home() {
               Building
             </h2>
             <p className="mt-3 max-w-2xl text-muted-foreground leading-relaxed">
-              What I've built outside my day job, plus my school board campaign.
+              What I&apos;ve built outside my day job, plus my school board
+              campaign, which the{" "}
+              <a
+                href="https://lakeoswegoreview.com/2026/12/09/foundation-vice-president-announces-lake-oswego-school-board-candidacy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:text-primary/80 transition-colors"
+              >
+                Lake Oswego Review covered
+              </a>{" "}
+              in December.
             </p>
           </div>
           <ProjectCard project={roost} large />
-          <div className="grid md:grid-cols-2 gap-8">
-            {campaign.map((p) => (
-              <ProjectCard key={p.domain} project={p} />
-            ))}
-          </div>
-          <div className="grid md:grid-cols-2 gap-8">
-            {sideProjects.map((p) => (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[campaign, ...sideProjects].map((p) => (
               <ProjectCard key={p.domain} project={p} />
             ))}
           </div>

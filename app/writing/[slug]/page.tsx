@@ -2,12 +2,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
-import { getAllPosts, getPostBySlug } from "@/lib/posts";
+import { getAllPosts, getPostBySlug, posts as allPosts } from "@/lib/posts";
 import { YouTubeFacade } from "@/components/youtube-facade";
 
 export async function generateStaticParams() {
-  const posts = getAllPosts();
-  return posts.map((post) => ({
+  // Unlisted posts still get a page; they're only left out of lists.
+  return allPosts.map((post) => ({
     slug: post.slug,
   }));
 }
@@ -27,6 +27,7 @@ export async function generateMetadata({
   return {
     title: `${post.title} | Jeremy Myrland`,
     description: post.summary,
+    ...(post.unlisted ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: post.title,
       description: post.summary,
@@ -55,13 +56,18 @@ export default async function PostPage({
     notFound();
   }
 
+  // The next listed post, wrapping around; an unlisted post points to the newest.
+  const listed = getAllPosts();
+  const at = listed.findIndex((p) => p.slug === post.slug);
+  const nextPost = listed[(at + 1) % listed.length];
+
   return (
     <main className="min-h-screen bg-background pt-24 pb-16">
       <article className="mx-auto max-w-[38rem] px-6">
         {/* Back Link */}
         <Link
           href="/writing"
-          className="inline-flex items-center gap-2 text-primary hover:underline text-sm font-medium mb-8"
+          className="inline-block py-2 mb-6 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
         >
           &larr; All writing
         </Link>
@@ -131,7 +137,7 @@ export default async function PostPage({
                 );
                 if (hasImage) return <>{children}</>;
 
-                // The first paragraph is the post's lead (often a TL;DR), set
+                // The first paragraph is the post's summary lead, set
                 // larger instead of boxed.
                 const parent = node?.position?.start;
                 const isFirstParagraph = parent?.line === 1;
@@ -221,6 +227,18 @@ export default async function PostPage({
             {post.content}
           </ReactMarkdown>
         </div>
+
+        {nextPost && nextPost.slug !== post.slug && (
+          <nav aria-label="Next post" className="mt-16 pt-8 border-t border-border">
+            <p className="text-sm text-muted-foreground">Next post</p>
+            <Link
+              href={`/writing/${nextPost.slug}`}
+              className="mt-2 inline-block font-serif text-2xl font-semibold text-foreground hover:text-primary transition-colors text-balance"
+            >
+              {nextPost.title}
+            </Link>
+          </nav>
+        )}
       </article>
     </main>
   );

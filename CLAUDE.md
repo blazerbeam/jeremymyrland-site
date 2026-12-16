@@ -60,7 +60,8 @@ This project no longer uses v0. Claude Code edits files directly. The loop:
 - Posts live in `lib/posts.ts` as objects (title, slug, date ISO, readingTime, summary,
   content markdown). No filesystem reads.
 - Rendered with react-markdown. H2s serif, italic for real quotes.
-- First paragraph of each post is a baked-in TL;DR, set as a larger serif lead (no box
+- First paragraph of each post is a short summary, set as a larger serif lead. No bold
+  "TL;DR." label (removed Dec 2026), no box
   or side stripe). AI-assistance disclosure lives on the
   listing page only, not per post.
 - Images go in `public/` and are real artifacts (old slides, screenshots, photos) over
