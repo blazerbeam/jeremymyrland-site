@@ -1,5 +1,9 @@
 import Link from "next/link";
 
+export const metadata = {
+  title: "Page not found | Jeremy Myrland",
+};
+
 export default function NotFound() {
   return (
     <main className="min-h-screen pt-32 pb-24 px-6">

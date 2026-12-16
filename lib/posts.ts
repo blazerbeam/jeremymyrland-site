@@ -13,6 +13,11 @@ export type Post = {
   image?: string;
   /** Accessible iframe title for an embedded video, if the post has one. */
   embedTitle?: string;
+  /**
+   * Hidden from /writing, the home page and the sitemap, and marked noindex.
+   * The URL keeps working for anyone who has the link.
+   */
+  unlisted?: boolean;
 };
 
 export const posts: Post[] = [
@@ -23,7 +28,7 @@ export const posts: Post[] = [
     readingTime: "4 min",
     summary:
       "Roost was built to be handed a roster. Then our school district decided PTOs would get each parent's name and email, and nothing else. What broke when Roost had to onboard families from names and emails alone, what I learned, and why I'm glad it happened.",
-    content: `**TL;DR.** Roost was built around the school handing over a roster. This year our district could only give PTOs each parent's name and email. I rebuilt onboarding so families add themselves instead of confirming what the school sent, and I got a fair amount wrong along the way. Here's what broke, what I learned, and why I'm glad it happened.
+    content: `Roost was built around the school handing over a roster. This year our district could only give PTOs each parent's name and email. I rebuilt onboarding so families add themselves instead of confirming what the school sent, and I got a fair amount wrong along the way. Here's what broke, what I learned, and why I'm glad it happened.
 
 ---
 
@@ -157,8 +162,8 @@ And Roost itself, if you're a PTO person and any of this sounded familiar: [roos
     date: "2026-07-24",
     readingTime: "4 min",
     summary:
-      "A recruiter's post gave me a product idea in about four seconds. I spent one morning falling for it and the rest of the morning talking myself out of it, which is the job now. Building the thing got easy. Figuring out if it's worth building is the hard part. Here's the idea, for free. I want to know what you'd build if you had the time.",
-    content: `**TL;DR.** A recruiter's post gave me a product idea in about four seconds. I spent one morning falling for it and the rest of the morning talking myself out of it, which is the job now. Building the thing got easy. Figuring out if it's worth building is the hard part. Here's the idea, for free. I want to know what you'd build if you had the time.
+      "A recruiter's post gave me a product idea in about four seconds. I spent one morning falling for it and the rest of the morning talking myself out of it. With building this easy now, deciding what's worth building is most of the job. Here's the idea, for free, and I'd like to hear what you'd build if you had the time.",
+    content: `A recruiter's post gave me a product idea in about four seconds. I spent one morning falling for it and the rest of the morning talking myself out of it. With building this easy now, deciding what's worth building is most of the job. Here's the idea, for free, and I'd like to hear what you'd build if you had the time.
 
 ---
 
@@ -170,33 +175,33 @@ I had an idea before I finished reading it. Departures are a signal. Someone ann
 
 Working name, Backfill.fyi. Watch the departure announcements, turn each one into an alert on the open role, add Glassdoor-style notes on what the seat is actually like. I sketched it. I liked it.
 
-By lunch I'd killed it. Career-page monitoring is a solved, crowded problem. Departure detection already exists, it's just aimed at B2B sales instead of candidates. The person who just landed a new job has no reason to come back and document the old one. And "backfill" is already industry jargon for something else. The idea wasn't bad. It just didn't hold.
+By lunch I'd killed it. Career-page monitoring is a solved, crowded problem. Departure detection already exists, it's just aimed at B2B sales instead of candidates. The person who just landed a new job has no reason to come back and document the old one. And "backfill" is already industry jargon for something else. It didn't hold up.
 
-So it pivoted. Pay to talk to the person who used to hold the exact seat you're interviewing for. Real scope, the real reason it opened, not generic prep. That died too. The insider-prep market is built out, it's a marketplace with one supplier per role, and the whole thing runs on someone's anxiety. I don't want to build a business that works better when people are scared.
+So it pivoted. Pay to talk to the person who used to hold the exact seat you're interviewing for. Real scope and the real reason it opened. That died too. The insider-prep market is built out, it's a marketplace with one supplier per role, and the whole thing runs on someone's anxiety. I don't want to build a business that works better when people are scared.
 
 But one piece survived: a story.
 
-In 2021, Alex Shamir messaged me cold on LinkedIn. She'd just taken over my old role at Nike. Her opener was, roughly, "I guess I'm the new you." I said yes in about a minute and gave her every war story I had. We stayed in touch. Later, when I left Apple, I recommended her as my replacement. She got the job, did some genuinely cool work there, then went off and started her own company and sold it.
+In 2021, Alex Shamir messaged me cold on LinkedIn. She'd just taken over my old role at Nike. Her opener was, roughly, "I guess I'm the new you." I said yes in about a minute and gave her every war story I had. We stayed in touch. Later, when I left Apple, I recommended her as my replacement. She got the job, did some cool work there, then went off and started her own company and sold it.
 
-That opener did all the work. "I'm the new you" is almost impossible to ignore. And it points at something nobody actually does: meet the person who had your seat before you. Not to prep for an interview. To understand the thing you just walked into.
+That opener did all the work. "I'm the new you" is almost impossible to ignore. And it points at something almost nobody does: meet the person who had your seat before you, to understand the job you just walked into.
 
-The predecessor conversation is the idea I actually believe in, smaller and weirder than the job board I started with. I still think it's good. I'm still not going to build it.
+The predecessor conversation is the idea I actually believe in, smaller and weirder than the job board I started with. I still think it's good, and I'm still not going to build it.
 
 ## Why not
 
-Because I already caught the bug, and it has a name. It's Roost. It's a parent directory I'm building to replace the clunky one our school runs on. First customer, a hundred-plus families using it, and just about all of my free time. It's the most fun I've had with product in years.
+Because I already caught the bug, and it has a name. It's Roost. It's a parent directory I'm building to replace the clunky one our school runs on. When I wrote this it had its first customer, a hundred-plus families, and just about all of my free time. It's the most fun I've had with product in years.
 
-Around the same time, a peer named Matthew Thogerson posted something that stuck with me. The advice going around for product people in this brutal market is to vibecode your way back in. Ship a dozen apps. Out-build everyone. His pushback: the apps don't get you hired. Judgment does. Knowing where to say no, when to ask why, and when not to build at all.
+Around the same time, a peer named Matthew Thogerson posted something that stuck with me. The advice going around for product people right now is to vibecode your way back in. Ship a dozen apps. Out-build everyone. His pushback: the apps don't get you hired. Judgment does. Knowing where to say no, when to ask why, and when not to build at all.
 
-I replied that I've felt better about product this past year than I have in a long time. Both are true. They're the same thing. Building is fun again because the hard part changed. It used to be "can we even build this." Now it's "should we, and which one." The "I'm the new you" idea is proof. I could ship a version this month. The skill was deciding not to.
+I replied that I've felt better about product this past year than I have in a long time, and I think we're both right. Building is fun again because the hard part moved from "can we build this" to "should we, and which one." I could ship a version of the "I'm the new you" idea this month, and I've decided not to.
 
-## What I actually want
+## What I want
 
-I have more ideas than I will ever build. Anyone who catches this bug does. Building them isn't the hard part anymore. The hard part is time, and picking the right one, and the fact that you can only really love one of these at a time.
+I have more ideas than I will ever build. Anyone who catches this bug does. The constraint now is time, picking the right one, and the fact that you can only really love one of these at a time.
 
 So I'm giving this one away. If "meet your predecessor" grabs you, take it. I'll send you the whole messy idea doc, dead ends and all. I'd rather it exist than sit in my notes forever.
 
-What have you been inspired to build and haven't? What's the weird little problem you wish someone would just solve so you could use it? Tell me. I'm collecting them, and I'd love to talk through a few. Some of the best conversations I've had lately started exactly like that.`,
+If there's an idea you keep not building, or a small problem you wish someone would solve, I'd like to hear about it. Some of the best conversations I've had lately started that way.`,
   },
   {
     slug: "funnel-or-umbrella",
@@ -205,7 +210,7 @@ What have you been inspired to build and haven't? What's the weird little proble
     readingTime: "5 min",
     summary:
       "In 2015 I gave a talk to a room of business analysts about a role that was quietly shifting underneath them. Ten years later, I had lunch with a principal engineer at Nike and we landed on the same conversation, one rung up. Roles compress. The people who see it coming have time to adapt.",
-    content: `**TL;DR.** In 2015 I gave a talk to a room of business analysts about a role that was quietly shifting underneath them. Ten years later, I had lunch with a principal engineer at Nike and we landed on the same conversation, one rung up. Roles compress. The people who see it coming have time to adapt.
+    content: `In 2015 I gave a talk to a room of business analysts about a role that was quietly shifting underneath them. Ten years later, I had lunch with a principal engineer at Nike and we landed on the same conversation, one rung up. Roles compress. The people who see it coming have time to adapt.
 
 ---
 
@@ -215,12 +220,12 @@ I spent a lot of time with those customers. And I kept noticing the same thing: 
 
 So I put together a talk. I gave it at conferences and customer events. At least five times. I called it "Shit Funnel or Shit Umbrella," which I borrowed from a Todd Jackson quote at Facebook. The line was: you can either be a shit funnel, taking everything from above and dumping it on your team, or you can be a shit umbrella, absorbing what doesn't matter and letting your team focus on what does.
 
-## What I actually told them
+## What I told them
 
 I opened with what they were good at. Five skills:
 
 - **Visionary.** You have a view of the future.
-- **Story Teller.** You understand more than just functional requirements. You can tell the emotional story of what you're building.
+- **Storyteller.** You understand more than just functional requirements. You can tell the emotional story of what you're building.
 - **Translator.** You frame the conversation based on who you're talking to.
 - **Influencer.** You have to win hearts and minds without authority.
 - **Executor.** You get shit done.
@@ -231,7 +236,7 @@ That's the part of the talk that landed. Every time.
 
 The five skills described a strategist and the list below described a clerk, and both described the same people with the same title. The difference was mostly how they chose to show up.
 
-Toward the end I introduced Business Model Canvas. A simple one-page framework for mapping how a business actually works. Customer segments, value proposition, channels, revenue, cost. I told them: here's a tool that forces you out of the spec doc and into the business question. Use it once and you'll see the conversation shift. People who used to talk past you will start asking what you think.
+Toward the end I introduced Business Model Canvas. A simple one-page framework for mapping how a business works. Customer segments, value proposition, channels, revenue, cost. I told them: here's a tool that forces you out of the spec doc and into the business question. Use it once and you'll see the conversation shift. People who used to talk past you will start asking what you think.
 
 I closed with the funnel/umbrella line. Which one do you want to be.
 
@@ -243,13 +248,13 @@ People came up after every talk. Multiple, every time. They wanted to be seen as
 
 I got promises. People told me they would go back and try it. Run a canvas with their team. Push back the next time someone handed them a spec without context.
 
-I don't know how many of them actually did it. I have a foggy memory of someone reaching out months later saying it stuck, that they had pulled the canvas into a real conversation and it changed how their team worked. I'm honestly not sure that memory is real. It might be something I want to be true.
+I don't know how many of them did it. I have a foggy memory of someone reaching out months later saying it stuck, that they had pulled the canvas into a real conversation and it changed how their team worked. I'm honestly not sure that memory is real. It might be something I want to be true.
 
-What I am sure of is the appetite was there. People in the room knew the role was shifting. They didn't need me to tell them. They needed permission to act on it.
+What I am sure of is the appetite was there. People in the room knew the role was shifting. What they needed was permission to act on it.
 
 ## The pattern
 
-This isn't the first time a role has compressed. It won't be the last.
+Roles compress like this regularly.
 
 BAs got absorbed into product. Designers got absorbed into product designers, then into design systems people who also build. DevOps wasn't a role, then it was a role, then it dissolved into "every engineer ships their own infrastructure now." QA teams got absorbed into engineering teams that test their own work.
 
@@ -289,9 +294,7 @@ Do you want to be a shit funnel or a shit umbrella.
 
 If you're a PM and the answer is umbrella, the work is the same as it was for the BAs who came up to me after those talks. Claim the strategic half of the role. The half that's already yours, the half nobody is going to give you permission to do, the half that defines whether your role grows with the change or shrinks under it.
 
-The people who chose umbrella in 2015 ended up running product orgs. Some of them probably built the AI tools the rest of us are using right now.
-
-I don't know if that one BA actually reached out to me months later. I'd like to think they did. I'd like to think they're a Director of Product somewhere now, having this exact conversation with a junior PM who thinks the PRD is the job.`,
+I don't know if that one BA reached out to me months later. I'd like to think they did, and that they're leading a product team somewhere now, having this exact conversation with a junior PM who thinks the PRD is the job.`,
   },
   {
     slug: "the-wall-that-killed-array",
@@ -299,8 +302,8 @@ I don't know if that one BA actually reached out to me months later. I'd like to
     date: "2026-04-22",
     readingTime: "7 min",
     summary:
-      "In 2015, a small team spent two weeks building a product everyone loved. It never shipped. The build wasn't the hard part. The wall between \"internal POC\" and \"deployed product\" was. In 2026, I rebuilt it solo over a few evenings. The wall is shorter now, but it's not gone.",
-    content: `**TL;DR.** In 2015, a small team spent two weeks building a product everyone loved. It never shipped. The build wasn't the hard part. The wall between "internal POC" and "deployed product" was. In 2026, I rebuilt it solo over a few evenings. The wall is shorter now, but it's not gone. The first 80% of the work is genuinely transformed. The last 20% is where the toolchain runs out and judgment takes over.
+      "In 2015, a small team spent two weeks building a product everyone loved. It never shipped. The hard part was the wall between \"internal POC\" and \"deployed product.\" In 2026, I rebuilt it solo over a few evenings. The wall is shorter now, but it's not gone.",
+    content: `In 2015, a small team spent two weeks building a product everyone loved. It never shipped. The hard part was the wall between "internal POC" and "deployed product." In 2026, I rebuilt it solo over a few evenings. The wall is shorter now, but it's not gone. The first 80% of the work is transformed. The last 20% is where the toolchain runs out and judgment takes over.
 
 ---
 
@@ -328,11 +331,11 @@ It never went out. Array never deployed. The Heroku POC stayed a Heroku POC, and
 
 ## The wall
 
-Here's the thing I've thought about for ten years.
+I've thought about this for ten years.
 
-Array didn't fail at the build. The build was the easy part. We had a working prototype people loved.
+The build went fine. We had a working prototype people loved.
 
-It failed at the wall between "internal POC everyone likes" and "thing the company actually ships." That wall was made of work nobody on the team had bandwidth to do. A real auth system. A real database. A real billing model, or at least a free tier with rate limits. Real onboarding. Real deployment. Real support for the first ten people who signed up. The hundred small things that turn a demo into a product.
+It failed at the wall between "internal POC everyone likes" and "thing the company ships." That wall was made of work nobody on the team had bandwidth to do: real auth, a real database, billing or at least a free tier with rate limits, onboarding, deployment, and support for the first ten people who signed up. The hundred small things that turn a demo into a product.
 
 In 2015 that work needed engineers we didn't have, roadmap room we didn't get, and the kind of executive push that only happens when something is somebody's job and not somebody's two-week passion project.
 
@@ -342,13 +345,11 @@ So Array sat on Heroku and quietly stopped sitting on Heroku.
 
 Eleven years later, I rebuilt it. Solo. About six hours of build time across five evening sessions. It went live at pairwise.one.
 
-The stack: v0 for code generation, Vercel for hosting, Supabase for the database and auth. Next.js, TypeScript, Tailwind, shadcn. Boring choices, all of them. That's the point.
+The stack: v0 for code generation, Vercel for hosting, Supabase for the database and auth. Next.js, TypeScript, Tailwind, shadcn. All boring choices, on purpose.
 
 Before I started, I wrote down what I thought would be easy and what I thought would be hard. Most of the predictions held. A few didn't. The ones that didn't are the most interesting.
 
 ## What the toolchain made trivial
-
-This is where the 2015 comparison gets uncomfortable.
 
 Auth in 2015 would have been a person-week of real work. Sessions, password resets, hashing, the whole thing. In 2026 it was thirty minutes. Describe the flows, paste the result, watch it work.
 
@@ -356,7 +357,7 @@ The database schema was similar. I described the data model in plain English, go
 
 The pattern is consistent. The work that used to be the *interesting* technical work in 2015 is now the boring scaffolding work in 2026. Auth, schema, deployment, basic charting. None of it is the bottleneck anymore.
 
-That's the first 80%. It's genuinely transformed.
+That's the first 80%, and it's transformed.
 
 ## What stayed hard
 
@@ -370,9 +371,9 @@ I shipped it without the fills. Called it out, moved on.
 
 That moment taught me the most useful thing of the build. There's a band of work where the prompt-and-paste rhythm stops paying. Visual nuance. Z-order debugging. State bugs that need you to look at the rendered output, look at the code, adjust, look again. The copy-paste loop adds 30 to 60 seconds per cycle. After six cycles on the same component, the latency itself is the bottleneck.
 
-Same lesson with the undo feature I tried to add in session five. I'd been testing my own product, voted on a pair, immediately wanted to change my mind. Felt like an obvious add. Three iterations in, the AI produced a genuinely thoughtful diagnosis of the root cause: a stray timeout in the vote handler that wasn't getting cleaned up, leaving a pending callback that fired after the undo and corrupted state. The fix it proposed was textbook. It didn't work.
+Same lesson with the undo feature I tried to add in session five. I'd been testing my own product, voted on a pair, immediately wanted to change my mind. Felt like an obvious add. Three iterations in, the AI produced a thoughtful diagnosis of the root cause: a stray timeout in the vote handler that wasn't getting cleaned up, leaving a pending callback that fired after the undo and corrupted state. The fix it proposed was textbook. It didn't work.
 
-I cut the feature, logged it as a backlog item, moved on. The diagnosis was good. The fix wasn't. Closing that gap would have required reading the actual component code in context, which the prompt-and-paste loop doesn't do well.
+I cut the feature, logged it as a backlog item, and moved on. Getting from a good diagnosis to a working fix would have required reading the actual component code in context, which the prompt-and-paste loop doesn't do well.
 
 ## The middle-man problem
 
@@ -388,17 +389,15 @@ I know where this is going next. Pairwise is the fourth product I've shipped thi
 
 ## The wall in 2026
 
-The wall is shorter than it was in 2015. Materially shorter. But it's still there. It's just made of different stuff now.
+The wall is much shorter than it was in 2015, and it's made of different stuff now.
 
 The first 80% is transformed. Auth, schema, scaffolding, deployment. The whole pipeline of "go from idea to deployed thing" used to require a team or a meaningful learning curve. Now it's a sequence of prompts.
 
 The last 20% is where the toolchain runs out. Visual nuance, state debugging, anything that requires looking at the code in context. These need a tighter loop than prompt-and-paste.
 
-And the POC-to-shipped gap is still the hardest gap in product development. AI compresses the path to POC dramatically. It does less to compress the path from POC to production. The 2015 team got stuck at exactly that gap. The 2026 build cleared it, but only because shipping was the explicit non-negotiable from prompt one. The tools made shipping possible. Deciding to ship was still on me.
+And the POC-to-shipped gap is still the hardest gap in product development. AI compresses the path to POC dramatically. It does less to compress the path from POC to production. The 2015 team got stuck at exactly that gap. The 2026 build cleared it, but only because shipping was the explicit non-negotiable from prompt one. The tools made shipping possible, and I still had to decide to ship.
 
 The 2015 wall was made of headcount and runway and roadmap politics, and no individual on the team could move it. The 2026 wall is made of judgment calls. When to switch tools. When to cut a feature. When to stop iterating and ship with a known gap.
-
-Those are PM problems, and one person willing to make the call can handle them.
 
 ## Where it is now
 
@@ -409,11 +408,13 @@ Since writing this I've moved my building to Claude Code, the direct coding loop
   {
     slug: "know-what-you-have",
     title: "Know what you have",
+    // Unlisted 2026-12-16 until it's rewritten around a concrete story.
+    unlisted: true,
     date: "2026-04-20",
     readingTime: "8 min",
     summary:
       "Most workforce planning still treats talent as something you go get from outside. The better starting point is understanding what you already have, and building the systems and trust to make that visible.",
-    content: `**TL;DR.** Most organizations run workforce planning reactively or on a calendar. Neither approach sees what's already inside. Capability-led planning flips that. You understand what your people can do before you go hire for what you don't have. The hard parts are scale, trust, and managers willing to let go.
+    content: `Most organizations run workforce planning reactively or on a calendar. Neither approach sees what's already inside. Capability-led planning flips that. You understand what your people can do before you go hire for what you don't have. The hard parts are scale, trust, and managers willing to let go.
 
 ---
 
@@ -533,8 +534,9 @@ export function getPostBySlug(slug: string): Post | undefined {
   return posts.find((post) => post.slug === slug);
 }
 
+/** Listed posts, newest first. */
 export function getAllPosts(): Post[] {
-  return [...posts].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  );
+  return [...posts]
+    .filter((post) => !post.unlisted)
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }

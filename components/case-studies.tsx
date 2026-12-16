@@ -34,6 +34,22 @@ function Section({ heading, children }: { heading: string; children: React.React
   );
 }
 
+function Figure({ src, alt, caption }: { src: string; alt: string; caption: string }) {
+  return (
+    <figure className="py-2">
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        className="mx-auto w-full max-w-xs rounded-xl border border-border"
+      />
+      <figcaption className="mt-3 text-sm italic text-muted-foreground text-center">
+        {caption}
+      </figcaption>
+    </figure>
+  );
+}
+
 function P({ children }: { children: React.ReactNode }) {
   return <p className="text-[18px] text-foreground/90 leading-[1.75]">{children}</p>;
 }
@@ -400,6 +416,11 @@ export function RoostRosterCaseStudy() {
           email. The first screen after sign-in sent people to the directory instead of to adding
           their kids.
         </P>
+        <Figure
+          src="/images/home/roost-check-in-kids.jpg"
+          alt="Roost check-in on a phone, showing three kids at three schools, each with a grade and one with a teacher picked"
+          caption="The kids step of check-in, from Roost's demo school. One family, three schools, grades and teachers in one place."
+        />
       </Section>
 
       <Section heading="An order for PTO volunteers">

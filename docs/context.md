@@ -46,7 +46,7 @@ plan). The card links to the GitHub repo and says so. Don't link to pairwise.one
 ## Writing section
 
 Content lives in `lib/posts.ts` as objects (title, slug, date, readingTime, summary,
-content markdown), rendered with react-markdown. First paragraph is a baked-in TL;DR.
+content markdown), rendered with react-markdown. First paragraph is a short summary lead, with no "TL;DR." label.
 AI-assistance disclosure on the listing page only.
 
 ### Published posts
