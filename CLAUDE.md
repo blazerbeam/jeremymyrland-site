@@ -94,7 +94,9 @@ education, contact. Case studies at `/work/[slug]`. Separate pages: `/writing`,
 Case studies are pages at `/work/[slug]` (`app/work/[slug]/page.tsx`), with their content in
 `components/case-studies.tsx`. Add a new one to the `caseStudies` list there and link it
 from its role in `components/work-section.tsx`. Write each in prose with its own shape: no
-bold-label bullet lists, no closing lesson lines.
+bold-label bullet lists, no closing lesson lines. Every case study opens with `before`
+and `after`: one plain sentence each for the system as it was and as it ended up. Use
+real artifacts where possible (`Figure`, or `ScreenPair` for a before/after screenshot).
 
 Nav: left "Jeremy Myrland" (home). Right: Career, Building, Writing, Community, Contact,
 Résumé, LinkedIn, GitHub.

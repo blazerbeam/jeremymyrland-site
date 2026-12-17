@@ -3,11 +3,16 @@ function Study({
   title,
   subtitle,
   meta,
+  before,
+  after,
   children,
 }: {
   title: string;
   subtitle: string;
   meta: string;
+  /** One plain sentence each: the system as it was, and as it ended up. */
+  before: string;
+  after: string;
   children: React.ReactNode;
 }) {
   return (
@@ -18,6 +23,16 @@ function Study({
         </h1>
         <p className="text-xl text-muted-foreground leading-relaxed">{subtitle}</p>
         <p className="pt-1 text-sm text-muted-foreground">{meta}</p>
+        <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-5 pt-6">
+          <div>
+            <dt className="text-sm font-medium text-muted-foreground">Before</dt>
+            <dd className="mt-1 font-serif text-lg text-foreground leading-snug text-pretty">{before}</dd>
+          </div>
+          <div>
+            <dt className="text-sm font-medium text-muted-foreground">After</dt>
+            <dd className="mt-1 font-serif text-lg text-foreground leading-snug text-pretty">{after}</dd>
+          </div>
+        </dl>
       </header>
       <hr className="border-border" />
       {children}
@@ -50,6 +65,30 @@ function Figure({ src, alt, caption }: { src: string; alt: string; caption: stri
   );
 }
 
+function ScreenPair({
+  before,
+  after,
+  caption,
+}: {
+  before: { src: string; alt: string };
+  after: { src: string; alt: string };
+  caption: string;
+}) {
+  return (
+    <figure className="py-2 space-y-5">
+      <div>
+        <p className="mb-2 text-sm font-medium text-muted-foreground">Before</p>
+        <img src={before.src} alt={before.alt} loading="lazy" className="w-[211px] max-w-full rounded-lg border border-border" />
+      </div>
+      <div>
+        <p className="mb-2 text-sm font-medium text-muted-foreground">After</p>
+        <img src={after.src} alt={after.alt} loading="lazy" className="w-full rounded-lg border border-border" />
+      </div>
+      <figcaption className="text-sm italic text-muted-foreground">{caption}</figcaption>
+    </figure>
+  );
+}
+
 function P({ children }: { children: React.ReactNode }) {
   return <p className="text-[18px] text-foreground/90 leading-[1.75]">{children}</p>;
 }
@@ -60,6 +99,8 @@ export function NikeOnboardingCaseStudy() {
       title="How we cut time to start from 15 days to 3"
       subtitle="Rebuilding Nike's global onboarding while every country kept hiring"
       meta="Nike · 2025–now · Enterprise HR"
+      before="Offer to first pay ran through ServiceNow, Workday and manual steps, with a 15-day minimum to start."
+      after="One Workday flow from offer to first pay, and 3 days to start in most cases."
     >
       <Section heading="Fifteen days to start">
         <P>
@@ -122,6 +163,8 @@ export function NikeSearchCaseStudy() {
       title="How a platform team shipped a $50M feature it didn't own"
       subtitle="Moving nike.com search from hand-tuned rules to machine learning"
       meta="Nike · 2016–2020 · Search"
+      before="Thousands of hand-tuned Endeca rules, with a person behind nearly every result."
+      after="Machine-learning ranking, with people hand-tuning about 5% of top queries."
     >
       <Section heading="The week before launch">
         <P>
@@ -159,6 +202,17 @@ export function NikeSearchCaseStudy() {
           and the front-end team was more than a year out. So I got VP support, borrowed
           engineers, and we built it on our own services before they were fully hardened.
         </P>
+        <ScreenPair
+          before={{
+            src: "/images/home/nike-search-preview-before.jpg",
+            alt: "Nike.com search box with the query kob and four text suggestions",
+          }}
+          after={{
+            src: "/images/home/nike-search-preview-after.jpg",
+            alt: "Nike.com search box with the query oregon stat and a panel of six Oregon State products with photos",
+          }}
+          caption="Nike.com search before and after Search Preview launched in September 2017: text suggestions, then products as you type."
+        />
       </Section>
 
       <Section heading="The numbers">
@@ -178,6 +232,8 @@ export function ViewpointCaseStudy() {
       title="Rebuilding trust in the field"
       subtitle="Launching a US construction ERP in Australia and Canada after it was sold too early"
       meta="Viewpoint · 2010–2012 · International expansion"
+      before="A US product sold into Australia and Canada before it was ready, to buyers who felt misled."
+      after="A first customer through its first tax season, and the largest selling quarter in company history."
     >
       <Section heading="The first customer">
         <P>
@@ -223,6 +279,8 @@ export function WayfairCaseStudy() {
       title="Neural search across 5 markets without breaking anything"
       subtitle="Replacing Wayfair's search engine while the store kept selling"
       meta="Wayfair · 2021–2022 · Search platform"
+      before="A legacy search engine, and early neural tests that fell short on relevance."
+      after="Neural search in five markets, $100M+ in incremental revenue, and no major incidents."
     >
       <Section heading="When the first tests fell short">
         <P>
@@ -270,6 +328,8 @@ export function JamaCaseStudy() {
       title="Finding the right customer"
       subtitle="How segmentation kept a startup from growing in the wrong direction"
       meta="Jama Software · 2012–2016 · B2B SaaS"
+      before="Selling to anyone who would pay, while small customers churned."
+      after="Minimum deal sizes, ISO 26262 certification, and automotive pipeline up 5x in a quarter."
     >
       <Section heading="Saying yes to everyone">
         <P>
@@ -331,6 +391,8 @@ export function WorkdayCaseStudy() {
       title="Turning three PMs into a platform team"
       subtitle="Leading platform PMs through Workday's shift from a suite to a platform"
       meta="Workday · 2022–2025 · Platform"
+      before="Three PMs with no shared direction or identity."
+      after="Nine PMs across three countries, working from a platform vision the team wrote."
     >
       <Section heading="What I inherited">
         <P>
@@ -381,6 +443,8 @@ export function RoostRosterCaseStudy() {
       title="Rebuilding onboarding when the roster went away"
       subtitle="What changed in Roost when our district could only share parent names and emails"
       meta="Roost · October 2026 · Founder"
+      before="Onboarding assumed the school would hand over a full roster of families."
+      after="Families add themselves from a name and an email. At Palisades, 27 parents signed in within 25 minutes."
     >
       <Section heading="The change">
         <P>
