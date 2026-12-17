@@ -5,6 +5,8 @@ type Role = {
   title: string;
   dates: string;
   summary: string;
+  /** What the role replaced, as [from, to]. Shown under the dates. */
+  replaced?: [string, string];
   outcomes?: string[];
   caseStudy?: { slug: string; label: string };
 };
@@ -13,6 +15,7 @@ const roles: Role[] = [
   {
     company: "Nike",
     title: "Principal PM, HR Global Technology",
+    replaced: ["ServiceNow and manual steps", "one Workday flow"],
     dates: "2025–now",
     summary:
       "Product strategy for the HR platform behind 75,000+ employees across retail, corporate, distribution and manufacturing, with Workday as the system of record.",
@@ -26,6 +29,7 @@ const roles: Role[] = [
   {
     company: "Roost",
     title: "Founder, nights and weekends",
+    replaced: ["School-supplied rosters", "families adding themselves"],
     dates: "2026–now",
     summary:
       "A parent directory that replaces DirectorySpot. Built solo, from the data model to the iOS and Android apps.",
@@ -39,6 +43,7 @@ const roles: Role[] = [
   {
     company: "Workday",
     title: "Manager, Platform Product Management",
+    replaced: ["No shared direction", "one platform vision"],
     dates: "2022–2025",
     summary:
       "Led 9 PMs across the US, Canada and Ireland on the platform layer that connects Workday's products and partners.",
@@ -52,6 +57,7 @@ const roles: Role[] = [
   {
     company: "Wayfair",
     title: "Associate Director, Search Platform",
+    replaced: ["A legacy search engine", "neural search"],
     dates: "2021–2022",
     summary: "Replaced a legacy search engine with neural search across 5 international markets.",
     outcomes: [
@@ -63,6 +69,7 @@ const roles: Role[] = [
   {
     company: "Apple",
     title: "Senior PM, Search Experience",
+    replaced: ["Separate search experiences", "one federated strategy"],
     dates: "2020–2021",
     summary:
       "Set one search strategy across Apple.com, the Apple Store app, Help and Siri for the first time.",
@@ -74,6 +81,7 @@ const roles: Role[] = [
   {
     company: "Constructor",
     title: "Group Product Manager",
+    replaced: ["Months of customer onboarding", "days"],
     dates: "2020",
     summary: "Early employee at a search startup, focused on growth and getting customers live fast.",
     outcomes: [
@@ -84,6 +92,7 @@ const roles: Role[] = [
   {
     company: "Nike",
     title: "Senior PM, Search",
+    replaced: ["Endeca rules", "ML ranking"],
     dates: "2016–2020",
     summary: "Moved Nike.com search from legacy Endeca to an ML-driven platform.",
     outcomes: [
@@ -100,7 +109,7 @@ const earlyRoles: Role[] = [
     company: "Jama Software",
     title: "Product Manager",
     dates: "2012–2016",
-    summary: "First PM. First agile company certified to ISO 26262 for automotive.",
+    summary: "First PM. First agile SaaS company certified to ISO 26262 for automotive.",
     caseStudy: { slug: "jama", label: "Finding the right customer" },
   },
   {
@@ -144,6 +153,14 @@ export function WorkSection() {
                 <p className="mt-1 text-sm text-muted-foreground tabular-nums">
                   {role.dates}
                 </p>
+                {role.replaced && (
+                  <p className="mt-4 text-sm text-foreground/85 text-pretty">
+                    {role.replaced[0]}{" "}
+                    <span className="text-primary" aria-hidden="true">→</span>
+                    <span className="sr-only">replaced by</span>{" "}
+                    {role.replaced[1]}
+                  </p>
+                )}
               </div>
               <div className="lg:col-span-3 max-w-xl">
                 <p className="text-foreground leading-relaxed">{role.summary}</p>

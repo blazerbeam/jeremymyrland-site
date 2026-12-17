@@ -71,11 +71,11 @@ export default function Home() {
           <img
             src="/images/home/jeremy-wide.jpg"
             alt="Jeremy Myrland outside in Lake Oswego"
-            className="w-full h-full aspect-[4/3] md:aspect-auto object-cover object-[70%_20%]"
+            className="w-full h-full aspect-square md:aspect-auto object-cover object-[68%_10%] md:object-[70%_20%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-background via-background/40 to-transparent md:from-15% md:via-40% md:to-60%" />
+          <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-background via-background/10 via-35% to-transparent md:via-background/55 md:from-20% md:via-40% md:to-58%" />
           {/* Keeps the transparent nav legible over the bright leaves. */}
-          <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background/95 via-background/60 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-20 md:h-40 bg-gradient-to-b from-background/80 md:from-background/95 md:via-background/60 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background to-transparent" />
         </div>
         <div className="relative px-6 pb-12 md:pb-16 -mt-24 md:mt-0">
@@ -83,7 +83,7 @@ export default function Home() {
             <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-foreground">
               Jeremy Myrland
             </h1>
-            <p className="mt-6 text-lg text-foreground/80 leading-relaxed max-w-md">
+            <p className="mt-6 text-lg text-foreground/80 leading-relaxed max-w-md md:max-w-[21rem]">
               Product leader. 15 years in product: HR technology at Nike,
               platform at Workday, search at Apple, Wayfair, and Nike. On nights
               and weekends I build things for my community in Lake Oswego.
