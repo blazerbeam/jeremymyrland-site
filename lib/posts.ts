@@ -27,7 +27,7 @@ export const posts: Post[] = [
     date: "2026-10-19",
     readingTime: "4 min",
     summary:
-      "Roost was built to be handed a roster. Then our school district decided PTOs would get each parent's name and email, and nothing else. What broke when Roost had to onboard families from names and emails alone, what I learned, and why I'm glad it happened.",
+      "When our district could only share parent names and emails, Roost's onboarding had to change the week schools launched. The duplicates, the sign-in rate I misread, and what schools use now.",
     content: `Roost was built around the school handing over a roster. This year our district could only give PTOs each parent's name and email. I rebuilt onboarding so families add themselves instead of confirming what the school sent, and I got a fair amount wrong along the way. Here's what broke, what I learned, and why I'm glad it happened.
 
 ---
@@ -73,8 +73,6 @@ Palisades was the first school to run it start to finish. 513 invites went out, 
 - Before a big send, walk through the whole thing as the person receiving it, not just the screen you changed.
 - If the person using a tool has to figure out what to do first, the tool needs more work.
 
-Mostly, it was a good reminder of what the job is. A product manager doesn't get to pick the constraints. The work is building something good inside them, quickly, and owning what breaks along the way. It's a muscle I hadn't needed in a while, and it felt good to use it again.
-
 ## What it sets up
 
 I'd been planning a free tier where any parent can start a directory for their school, no PTO needed. The hard part was always going to be that there's no roster, so families have to add themselves.
@@ -88,13 +86,11 @@ That's what I just built for seven schools. I wasn't planning to do it this fall
     date: "2026-07-31",
     readingTime: "5 min",
     summary:
-      "I recorded the entire founder video and never turned the screen recording on. What making twelve product videos for Roost taught me about the patience real users actually have.",
+      "A week of evenings making twelve product videos for Roost, the template that finally made it manageable, and what editing them showed me about how much patience real users have.",
     image: "/images/writing/twelve-videos-in-a-week/poster.jpg",
     embedTitle:
       "Why I built Roost: a parent directory for school communities",
     content: `I recorded the entire founder video and never turned the screen recording on. Figured that out on the third take.
-
-That kind of week.
 
 Some context: I've been building Roost since April. It's a private parent directory for school communities. It replaces the spreadsheet your PTO rebuilds by hand every August. Nights and weekends, just me. Every hard part until now has been a building problem, which I like. Something doesn't work, you sit with it, eventually it works.
 
@@ -106,7 +102,7 @@ Twelve videos. Eleven feature walkthroughs and one where I'm on camera talking a
 
 The recording is the part everyone imagines, and it is so tedious: the same thirty seconds over and over, each time slightly worse than the take you liked. But it wasn't the worst of it.
 
-The worst of it was consistency. Twelve videos have to look like they came from the same place. Same intro card, same five seconds before the narration starts, same crossfade, same music at the same volume, same lower third with my name appearing at the same moment, same end card. Twelve times. None of it is hard. All of it is fiddly, and every one of those decisions is a small negotiation with software at eleven at night.
+The worst of it was consistency. Twelve videos have to look like they came from the same place. Same intro card, same five seconds before the narration starts, same crossfade, same music at the same volume, same lower third with my name appearing at the same moment, same end card. Twelve times. None of it is hard, but all of it is fiddly, and every one of those decisions is a small negotiation with software at eleven at night.
 
 What eventually worked was building one finished project as a template (splash card, end card, music bed already in place) and then duplicating it and swapping the middle for each new video. I should have figured that out on video two instead of video five.
 
@@ -162,7 +158,7 @@ And Roost itself, if you're a PTO person and any of this sounded familiar: [roos
     date: "2026-07-24",
     readingTime: "4 min",
     summary:
-      "A recruiter's post gave me a product idea in about four seconds. I spent one morning falling for it and the rest of the morning talking myself out of it. With building this easy now, deciding what's worth building is most of the job. Here's the idea, for free, and I'd like to hear what you'd build if you had the time.",
+      "Backfill.fyi, the pivot to paying your predecessor for advice, and the \"I'm the new you\" message that outlasted both. An idea I'm giving away, because Roost already has my evenings.",
     content: `A recruiter's post gave me a product idea in about four seconds. I spent one morning falling for it and the rest of the morning talking myself out of it. With building this easy now, deciding what's worth building is most of the job. Here's the idea, for free, and I'd like to hear what you'd build if you had the time.
 
 ---
@@ -209,7 +205,7 @@ If there's an idea you keep not building, or a small problem you wish someone wo
     date: "2026-05-04",
     readingTime: "5 min",
     summary:
-      "In 2015 I gave a talk to a room of business analysts about a role that was quietly shifting underneath them. Ten years later, I had lunch with a principal engineer at Nike and we landed on the same conversation, one rung up. Roles compress. The people who see it coming have time to adapt.",
+      "A 2015 talk to business analysts about a role being absorbed into product, a lunch with a principal engineer ten years later, and the sixth skill I'd add for PMs now.",
     content: `In 2015 I gave a talk to a room of business analysts about a role that was quietly shifting underneath them. Ten years later, I had lunch with a principal engineer at Nike and we landed on the same conversation, one rung up. Roles compress. The people who see it coming have time to adapt.
 
 ---
@@ -232,7 +228,7 @@ I opened with what they were good at. Five skills:
 
 Then I put up a slide that said "BUT, we also do all of this..." and listed the trap: take orders, work within our title, only fight fires, get stuck in the what, come in way too late, forget to ask why, over document, make lists, set it and forget it, live in excel and word.
 
-That's the part of the talk that landed. Every time.
+That's the part of the talk that landed, every time I gave it.
 
 The five skills described a strategist and the list below described a clerk, and both described the same people with the same title. The difference was mostly how they chose to show up.
 
@@ -274,9 +270,7 @@ Engineers matter as much as ever, but the bottleneck has moved. It used to be "w
 
 ## Five skills became six
 
-If I gave that 2015 talk to a room of PMs today, I'd keep all five skills. Visionary, storyteller, translator, influencer, executor. They still hold.
-
-I'd add one.
+If I gave that 2015 talk to a room of PMs today, I'd keep all five skills. Visionary, storyteller, translator, influencer, executor. They still hold, and I'd add a sixth.
 
 **Builder.** You can produce a working version of the thing you're proposing, something that runs. It might be ugly, scoped to one user, or held together with prompts and duct tape.
 
@@ -286,7 +280,7 @@ I built bethere.community for school PTOs. I built inkind.one for nonprofit gala
 
 The PMs I see thriving right now all have this skill.
 
-## So
+## The same question
 
 Same question I asked the BAs in 2015, one rung up.
 
@@ -302,8 +296,8 @@ I don't know if that one BA reached out to me months later. I'd like to think th
     date: "2026-04-22",
     readingTime: "7 min",
     summary:
-      "In 2015, a small team spent two weeks building a product everyone loved. It never shipped. The hard part was the wall between \"internal POC\" and \"deployed product.\" In 2026, I rebuilt it solo over a few evenings. The wall is shorter now, but it's not gone.",
-    content: `In 2015, a small team spent two weeks building a product everyone loved. It never shipped. The hard part was the wall between "internal POC" and "deployed product." In 2026, I rebuilt it solo over a few evenings. The wall is shorter now, but it's not gone. The first 80% of the work is transformed. The last 20% is where the toolchain runs out and judgment takes over.
+      "A two-week Jama prototype that never shipped, rebuilt solo in 2026 as Pairwise: what AI tools made easy, and where judgment still decides whether something ships.",
+    content: `In 2015, a small team spent two weeks building a product everyone loved. It never shipped. The hard part was the wall between "internal POC" and "deployed product." In 2026, I rebuilt it solo over a few evenings. The wall is shorter now, but it's not gone.
 
 ---
 
@@ -356,8 +350,6 @@ Auth in 2015 would have been a person-week of real work. Sessions, password rese
 The database schema was similar. I described the data model in plain English, got back a SQL paste with row-level security policies that ran without errors. The 2D scatter plot, which would have been a multi-day effort in 2015, rendered live data in one prompt. QR code on the share screen, one prompt. Mobile responsiveness was right on first pass for most surfaces.
 
 The pattern is consistent. The work that used to be the *interesting* technical work in 2015 is now the boring scaffolding work in 2026. Auth, schema, deployment, basic charting. None of it is the bottleneck anymore.
-
-That's the first 80%, and it's transformed.
 
 ## What stayed hard
 
